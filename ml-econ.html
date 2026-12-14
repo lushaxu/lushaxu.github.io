@@ -226,11 +226,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <table class="assess">
     <thead><tr><th>Component</th><th>Weight</th><th aria-hidden="true"></th><th>What it involves</th></tr></thead>
     <tbody>
-      <tr><td>Labs</td><td>20%</td><td><div class="bar"><i style="width:67%"></i></div></td><td>Weekly Python notebooks, started in class; two lowest dropped</td></tr>
-      <tr><td>Concept checks</td><td>10%</td><td><div class="bar"><i style="width:33%"></i></div></td><td>Predict what a model will do before we run it; no AI</td></tr>
-      <tr><td>Problem sets</td><td>30%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Four sets: your own answer first, then AI, then a short note on what changed</td></tr>
-      <tr><td>Presentation</td><td>10%</td><td><div class="bar"><i style="width:33%"></i></div></td><td>Present your project in the final-exam period and answer questions; no AI</td></tr>
-      <tr><td>Final project</td><td>30%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Three stages, below</td></tr>
+      <tr><td>Labs</td><td>20%</td><td><div class="bar"><i style="width:50%"></i></div></td><td>Weekly Python notebooks, started in class; two lowest dropped</td></tr>
+      <tr><td>Problem sets</td><td>30%</td><td><div class="bar"><i style="width:75%"></i></div></td><td>Four sets: your own answer first, then AI, then a short note on what changed</td></tr>
+      <tr><td>Presentation</td><td>10%</td><td><div class="bar"><i style="width:25%"></i></div></td><td>Present your project in the final-exam period and answer questions; no AI</td></tr>
+      <tr><td>Final project</td><td>40%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Three stages, below</td></tr>
     </tbody>
   </table>
   </div>
@@ -247,35 +246,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
   <h2>Policies</h2>
   <ul>
-    <li><b>AI use is allowed and disclosed.</b> Write your own answer first, then use AI if it helps, and note what changed. Concept checks and the presentation are AI-free.</li>
-    <li><b>Late work.</b> Two 48-hour extensions for problem sets, no explanation needed.</li>
+    <li><b>AI use is allowed and disclosed.</b> Write your own answer first, then use AI if it helps, and note what changed. The presentation is AI-free.</li>
+    <li><b>Late work.</b> 20% penalty.</li>
     <li><b>Integrity and access.</b> Notebooks must reproduce their own numbers. All work follows the College&rsquo;s academic integrity policy, and accommodations are arranged with the accessibility services office.</li>
   </ul>
 
   <h2>Schedule</h2>
   <div class="scroll">
   <table class="sched">
-    <thead><tr><th>Wk</th><th>Topics &bull; <em>weekly lab in italics</em></th><th>Reading</th><th>Due</th></tr></thead>
+    <thead><tr><th>Wk</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
     <tbody>
       <tr class="part"><td colspan="4" style="background:var(--p1)">Part 1 &bull; Predict</td></tr>
-      <tr><td>1</td><td>Machine learning for economists: prediction versus explanation. <em>Lab: load, clean and plot economic data</em></td><td>Mullainathan &amp; Spiess (2017); Varian (2014)</td><td></td></tr>
-      <tr><td>2</td><td>Why a perfect fit can fool you: overfitting, training and test data, cross-validation. <em>Lab: watch overfitting happen on loan data</em> <a href="#case-loan">See the case &rarr;</a></td><td>ISLP ch. 2, 5.1</td><td></td></tr>
-      <tr><td>3</td><td>Regression as a prediction tool; too many variables and the idea behind lasso. <em>Lab: small vs. large regression on house prices</em></td><td>ISLP ch. 3, 6.2</td><td></td></tr>
-      <tr><td>4</td><td>Yes-or-no predictions: logistic regression, false positives and negatives. <em>Lab: predict loan default and weigh the mistakes</em></td><td>ISLP ch. 4</td><td></td></tr>
-      <tr><td>5</td><td>Decision trees and random forests. <em>Lab: a tree, then a forest, tested on new applicants</em></td><td>ISLP ch. 8</td><td>Problem set 1</td></tr>
+      <tr><td>1</td><td>Introduction to machine learning in economics</td><td>Mullainathan &amp; Spiess (2017); Varian (2014)</td><td></td></tr>
+      <tr><td>2</td><td>Model evaluation: overfitting, training and test sets, cross-validation <a href="#case-loan">See the case &rarr;</a></td><td>ISLP ch. 2, 5.1</td><td></td></tr>
+      <tr><td>3</td><td>Linear regression and regularization (ridge, lasso)</td><td>ISLP ch. 3, 6.2</td><td></td></tr>
+      <tr><td>4</td><td>Classification: logistic regression</td><td>ISLP ch. 4</td><td></td></tr>
+      <tr><td>5</td><td>Tree-based methods: decision trees and random forests</td><td>ISLP ch. 8</td><td>Problem set 1</td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p2)">Part 2 &bull; Cause</td></tr>
-      <tr><td>6</td><td>Prediction is not causation: hidden factors and why experiments help. <em>Lab: a good predictor gives the wrong answer about cause</em></td><td>Kleinberg et al. (2015)</td><td><b>Project idea</b></td></tr>
-      <tr><td>7</td><td>Comparing like with like: control variables, and machine learning to choose them. <em>Lab: 401(k) eligibility and savings</em></td><td>Belloni, Chernozhukov &amp; Hansen (2014)</td><td></td></tr>
-      <tr><td>8</td><td>Who benefits most? Effects that differ across groups. <em>Lab: the 401(k) effect by income</em></td><td>Athey &amp; Imbens (2017)</td><td></td></tr>
-      <tr><td>9</td><td>When algorithms make decisions: biased data and fairness. <em>Lab: check a loan model for unequal mistakes</em></td><td>Obermeyer et al. (2019)</td><td>Problem set 2; <b>Proposal</b></td></tr>
+      <tr><td>6</td><td>Prediction vs. causal inference</td><td>Kleinberg et al. (2015)</td><td><b>Project idea</b></td></tr>
+      <tr><td>7</td><td>Causal inference with control variables</td><td>Belloni, Chernozhukov &amp; Hansen (2014)</td><td></td></tr>
+      <tr><td>8</td><td>Heterogeneous treatment effects</td><td>Athey &amp; Imbens (2017)</td><td></td></tr>
+      <tr><td>9</td><td>Algorithmic fairness</td><td>Obermeyer et al. (2019)</td><td>Problem set 2; <b>Proposal</b></td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p3)">Part 3 &bull; Measure</td></tr>
-      <tr><td>10</td><td>Words as data: word counts, finance word lists, text-based indices. <em>Lab: an uncertainty index from Fed statements</em> <a href="#case-ai">See the case &rarr;</a></td><td>Gentzkow, Kelly &amp; Taddy (2019); Loughran &amp; McDonald (2011)</td><td></td></tr>
-      <tr><td>11</td><td>How AI language models read, and where they fail. <em>Lab: classify sentences from company reports</em></td><td>Korinek (2023); Huang, Wang &amp; Yang (2023)</td><td></td></tr>
-      <tr><td>12</td><td>Checking the AI&rsquo;s work against people. <em>Lab: label 50 sentences and measure agreement</em></td><td>Xu (2026)</td><td>Problem set 3</td></tr>
+      <tr><td>10</td><td>Text as data: dictionary methods <a href="#case-ai">See the case &rarr;</a></td><td>Gentzkow, Kelly &amp; Taddy (2019); Loughran &amp; McDonald (2011)</td><td></td></tr>
+      <tr><td>11</td><td>Large language models</td><td>Korinek (2023); Huang, Wang &amp; Yang (2023)</td><td></td></tr>
+      <tr><td>12</td><td>Validating AI-based measures</td><td>Xu (2026)</td><td>Problem set 3</td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p4)">Part 4 &bull; Real time</td></tr>
-      <tr><td>13</td><td>Forecasting the economy: benchmarks and testing on unseen data. <em>Lab: forecast unemployment with FRED data</em></td><td>FPP ch. 1, 5</td><td></td></tr>
-      <tr><td>14</td><td>Reading the economy in real time: why GDP arrives late, nowcasts. <em>Lab: a simple GDP nowcast from monthly indicators</em></td><td>Bok et al. (2018); Xu (2026)</td><td></td></tr>
-      <tr><td>15</td><td>Explaining a model honestly: model cards and uncertainty. <em>Lab: project workshop and practice presentations</em></td><td>Mitchell et al. (2019)</td><td>Problem set 4</td></tr>
+      <tr><td>13</td><td>Time-series forecasting</td><td>FPP ch. 1, 5</td><td></td></tr>
+      <tr><td>14</td><td>Nowcasting</td><td>Bok et al. (2018); Xu (2026)</td><td></td></tr>
+      <tr><td>15</td><td>Communicating model results; project workshop</td><td>Mitchell et al. (2019)</td><td>Problem set 4</td></tr>
       <tr class="fin"><td>Finals</td><td>Project presentations</td><td></td><td><b>Final report</b></td></tr>
     </tbody>
   </table>
