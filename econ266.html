@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 266 Quantitative Macroeconomics &mdash; Proposed Syllabus &mdash; Lusha Xu</title>
+<meta name="description" content="Proposed syllabus by Lusha Xu for ECON 266, Quantitative Macroeconomics, at the College of the Holy Cross: business cycle facts, time series tools, the dynamic AD-AS model, and testing the model against data, with weekly Excel and Python labs.">
+<link rel="canonical" href="https://lushaxu.com/econ266.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ECON 266 Quantitative Macroeconomics &mdash; Proposed Syllabus">
+<meta property="og:description" content="A proposed undergraduate course in quantitative macroeconomics: facts, time series tools, models, and model meets data.">
+<meta property="og:url" content="https://lushaxu.com/econ266.html">
+<meta property="og:image" content="https://lushaxu.com/apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Charis+SIL:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#602D89; --purple-light:#EFEAF5; --ink:#1F1B24; --muted:#6B6375; --rule:#D9D3E2;
+  --p1:#6A4C93; --p2:#1F7A8C; --p3:#C0392B; --p4:#D68910;
+  --head:'Inter',system-ui,-apple-system,sans-serif;
+  --body:'Charis SIL','Bitstream Charter',Charter,Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--purple)}
+:focus-visible{outline:3px solid var(--p4);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+h2{font-weight:600;font-size:21px;color:var(--purple);padding-bottom:6px;border-bottom:1px solid var(--rule);margin:40px 0 14px}
+p{margin:0 0 12px}
+.lbl{font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* title band */
+.band{background:var(--purple);color:#fff;border-bottom:5px solid var(--p4)}
+.band .wrap{padding-top:22px;padding-bottom:30px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 14px var(--head)}
+.top a{color:#E8DEF7;text-decoration:none}.top a:hover{color:#fff;text-decoration:underline}
+.kick{font:300 13px var(--head);letter-spacing:.14em;text-transform:uppercase;color:#E8DEF7;margin:26px 0 8px}
+.band h1{font-weight:600;font-size:clamp(32px,5vw,46px);color:#fff}
+.sub{font:300 18px var(--head);color:#F3EEFA;margin-top:8px}
+.pdf{display:inline-block;margin-top:18px;background:#fff;color:var(--purple);font:600 15px var(--head);padding:10px 18px;border-radius:8px;text-decoration:none}
+.pdf:hover{background:var(--purple-light)}
+
+/* at a glance */
+.glance{background:var(--purple-light);border-radius:10px;padding:16px 20px;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:15.5px}
+.glance div>.lbl{display:block;margin-bottom:4px}
+
+/* roadmap chevrons */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0 4px}
+.road div{color:#fff;font:600 14px/1.3 var(--head);text-align:center;padding:12px 26px 12px 22px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);margin-left:-8px}
+.road div:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);margin-left:0}
+.road span{display:block;font-weight:300}
+
+/* lists */
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}li::marker{color:var(--purple)}
+.cols{columns:2;column-gap:36px}.cols li{break-inside:avoid}
+
+/* assessment */
+table{border-collapse:collapse;width:100%}
+th{font:600 12px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px 8px;border-bottom:1px solid var(--rule)}
+td{padding:7px 10px;vertical-align:top}
+.assess td:nth-child(2){white-space:nowrap}.assess td:nth-child(2){text-align:right}
+.bar{width:110px;height:8px;background:var(--rule);border-radius:4px;margin-top:9px}
+.bar i{display:block;height:100%;background:var(--purple);border-radius:4px}
+.assess tr:last-child td{border-bottom:1px solid var(--rule)}
+.note{font-size:14.5px;color:var(--muted);margin-top:8px}
+
+/* project stages */
+.stages{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-top:14px}
+.stage{border:1.2px solid var(--purple);border-radius:10px;overflow:hidden;font-size:15.5px}
+.stage h3{background:var(--purple);color:#fff;font-weight:600;font-size:14px;padding:7px 12px;display:flex;justify-content:space-between;gap:8px}
+.stage p{padding:10px 12px;margin:0}
+.arrow{align-self:center;color:var(--purple);font-size:18px}
+
+/* schedule */
+.sched td{border-bottom:1px solid var(--rule);font-size:15.5px}
+.sched td:first-child{text-align:center;width:44px}
+.sched td:nth-child(3){width:150px}.sched td:nth-child(4){width:160px}
+.sched tr.part td{color:#fff;font:600 12.5px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:0}
+.sched em{color:var(--muted)}
+.sched b,.exam{font-family:var(--head);font-weight:600}
+.exam{color:var(--p3)}
+.sched tr.fin td{background:var(--purple-light)}
+
+footer{margin-top:56px;padding:22px 0 34px;border-top:1px solid var(--rule);font:400 14px var(--head);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media(max-width:760px){
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .road div,.road div:first-child{clip-path:none;margin:0;border-radius:8px;padding:10px}
+  .cols{columns:1}
+  .stages{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}
+  .bar{display:none}
+  .sched td:nth-child(3),.sched td:nth-child(4){width:auto}
+  .scroll{overflow-x:auto}
+}
+@media print{.top,.pdf{display:none}.band,.road div,.sched tr.part td,.stage h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top"><a href="teaching.html">&larr; Lusha Xu &middot; Teaching</a><span>Proposed syllabus</span></div>
+    <div class="kick">College of the Holy Cross &nbsp;&bull;&nbsp; Economics and Accounting</div>
+    <h1>Quantitative Macroeconomics</h1>
+    <div class="sub">ECON 266</div>
+    <a class="pdf" href="ECON266_Syllabus.pdf" target="_blank" rel="noopener">Download PDF &#8599;</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="glance">
+    <div><span class="lbl">Instructor</span>Lusha Xu</div>
+    <div><span class="lbl">Prerequisites</span>ECON 256 and ECON 249<br>No coding experience needed</div>
+    <div><span class="lbl">Software</span>Excel, Python (Google Colab), FRED</div>
+  </div>
+
+  <h2>About the course</h2>
+  <p>How do we know what the macroeconomy is doing, and whether our models are right? This course starts from the data. Students first measure U.S. business cycles and learn the basic time series tools that describe them. They then build and simulate the dynamic AD-AS model, and finally hold the model up against the data. Spreadsheets come first and Python follows, with every lab starting from a template notebook. Twice during the term, students forecast the next GDP release: the grade rewards their reasoning, and the closest number wins a prize. Each student also completes an empirical project of their own.</p>
+
+  <div class="road" aria-label="Course parts">
+    <div style="background:var(--p1)">Part 1 &bull; Weeks 1&ndash;3<span>Facts</span></div>
+    <div style="background:var(--p2)">Part 2 &bull; Weeks 4&ndash;6<span>Time series tools</span></div>
+    <div style="background:var(--p3)">Part 3 &bull; Weeks 7&ndash;10<span>Models</span></div>
+    <div style="background:var(--p4)">Part 4 &bull; Weeks 11&ndash;14<span>Model meets data</span></div>
+  </div>
+
+  <h2>Learning goals</h2>
+  <ul class="cols">
+    <li>Describe the main facts of U.S. business cycles using FRED data.</li>
+    <li>Fit AR and ARMA models, and produce and evaluate forecasts.</li>
+    <li>Simulate the dynamic AD-AS model and explain how shocks and monetary policy move the economy.</li>
+    <li>Estimate a small VAR and compare its impulse responses with the model&rsquo;s.</li>
+    <li>Work with data and models in Excel and Python notebooks.</li>
+    <li>Forecast an official data release, explain how it gets revised, and write a clear empirical report.</li>
+  </ul>
+
+  <h2>Materials</h2>
+  <ul>
+    <li>Walter Enders, <i>Applied Econometric Time Series</i>, 2nd ed., Wiley (<b>E</b>). Selected sections only, paired with lecture notes at the course&rsquo;s level.</li>
+    <li>N. Gregory Mankiw, <i>Macroeconomics</i>, the ECON 256 text (<b>M</b>).</li>
+    <li>Template notebooks and lecture notes on Canvas; real-time data from ALFRED (St. Louis Fed).</li>
+  </ul>
+
+  <h2>Assessment</h2>
+  <div class="scroll">
+  <table class="assess">
+    <thead><tr><th>Component</th><th>Weight</th><th aria-hidden="true"></th><th>What it involves</th></tr></thead>
+    <tbody>
+      <tr><td>Lab assignments</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>6 labs finished from in-class templates; lowest dropped</td></tr>
+      <tr><td>Exam 1</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 6: business cycle facts, random walks, AR/ARMA models, forecasting</td></tr>
+      <tr><td>GDP forecast challenge</td><td>10%</td><td><div class="bar"><i style="width:40%"></i></div></td><td>Two one-page memos forecasting the next GDP release (a quarter&rsquo;s advance estimate, then its revision); graded on reasoning and method, while the closest forecast wins a prize, not points</td></tr>
+      <tr><td>Exam 2</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 10: the dynamic AD-AS model and the Taylor rule</td></tr>
+      <tr><td>Participation</td><td>5%</td><td><div class="bar"><i style="width:20%"></i></div></td><td>In-class problems and labs</td></tr>
+      <tr><td>Empirical project</td><td>25%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Three stages, below</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">VARs and machine learning are assessed through labs and the project, not on exams.</p>
+
+  <h2>Empirical project</h2>
+  <p>Each student, alone or in a pair, answers one U.S. macroeconomic question: forecasting a series, tracing how a shock moves the economy with a small VAR, or reproducing and updating a chart from a Federal Reserve article. The project grows in three stages, each built on feedback from the last.</p>
+  <div class="stages">
+    <div class="stage"><h3><span>1 &bull; Idea memo</span><span>Week 4 &bull; 3%</span></h3><p>One page proposing a question and its data, then a 15-minute meeting with me to agree on a direction.</p></div>
+    <span class="arrow" aria-hidden="true">&#9654;</span>
+    <div class="stage"><h3><span>2 &bull; Proposal</span><span>Week 9 &bull; 7%</span></h3><p>Three to four pages settling the question, data and method, with first results. Written feedback within a week.</p></div>
+    <span class="arrow" aria-hidden="true">&#9654;</span>
+    <div class="stage"><h3><span>3 &bull; Final report</span><span>Finals &bull; 15%</span></h3><p>Eight to ten pages plus a notebook that reproduces every result. Strong projects can continue as research.</p></div>
+  </div>
+
+  <h2>Policies</h2>
+  <ul>
+    <li><b>Late work.</b> Labs and memos lose 10% per day, up to two days. Everyone has one free 48-hour extension.</li>
+    <li><b>Collaboration and AI.</b> Discuss freely, but submitted work and code must be your own. AI tools may be used for debugging, with a note.</li>
+    <li><b>Integrity and access.</b> All work follows the College&rsquo;s academic integrity policy. Accommodation letters are due two weeks before Exam 1.</li>
+  </ul>
+
+  <h2>Schedule</h2>
+  <div class="scroll">
+  <table class="sched">
+    <thead><tr><th>Wk</th><th>Topics &bull; <em>weekly lab in italics</em></th><th>Reading</th><th>Due</th></tr></thead>
+    <tbody>
+      <tr class="part"><td colspan="4" style="background:var(--p1)">Part 1 &bull; Facts</td></tr>
+      <tr><td>1</td><td>Measuring output, prices and jobs; growth rates and logs; data revisions. <em>Lab: FRED in Excel</em></td><td>M: Data</td><td></td></tr>
+      <tr><td>2</td><td>Business cycle facts: trend vs. cycle, volatility, comovement, Okun&rsquo;s law. <em>Lab: detrending in Excel</em></td><td>M: Fluctuations; notes</td><td>Lab 1</td></tr>
+      <tr><td>3</td><td>Difference equations: persistence and stability. <em>Lab: simulating them in Excel</em></td><td>E 1 (selected)</td><td></td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p2)">Part 2 &bull; Time series tools</td></tr>
+      <tr><td>4</td><td>Stationarity, autocorrelation and random walks; when to difference. <em>Lab: Python and FRED</em></td><td>E 2, E 4 (selected)</td><td>Lab 2; <b>Idea memo</b></td></tr>
+      <tr><td>5</td><td>AR and ARMA models; choosing a model with the ACF and PACF. <em>Lab: fitting ARMA models</em></td><td>E 2 (selected)</td><td></td></tr>
+      <tr><td>6</td><td>Forecasting with ARMA; measuring forecast accuracy; review; <span class="exam">Exam 1</span></td><td>E 2 (selected)</td><td>Lab 3</td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p3)">Part 3 &bull; Models</td></tr>
+      <tr><td>7</td><td>Short-run models revisited: IS-LM and AD-AS. <em>Lab: catch-up and coding help</em></td><td>M: AD and AS</td><td>Idea meetings</td></tr>
+      <tr><td>8</td><td>The Phillips curve; the dynamic AD-AS model</td><td>M: Dynamic model</td><td>GDP forecast 1</td></tr>
+      <tr><td>9</td><td>Shocks and impulse responses. <em>Lab: simulating the model in Python</em></td><td>M: Dynamic model</td><td>Lab 4; <b>Proposal</b></td></tr>
+      <tr><td>10</td><td>The Taylor rule, and estimating one with FRED data; review; <span class="exam">Exam 2</span></td><td>M: Dynamic model; notes</td><td></td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p4)">Part 4 &bull; Model meets data</td></tr>
+      <tr><td>11</td><td>Has the Phillips curve flattened? Estimating it with FRED data across decades. <em>Lab: estimating the Phillips curve</em></td><td>M: Aggregate supply; notes</td><td>Lab 5</td></tr>
+      <tr><td>12</td><td>Small VARs: forecasting and impulse responses, compared with the model. <em>Lab: a three-variable VAR</em></td><td>E 5 (selected)</td><td>GDP forecast 2</td></tr>
+      <tr><td>13</td><td>Machine learning forecasts: many predictors and the LASSO. <em>Lab: a LASSO forecast</em></td><td>Notes</td><td></td></tr>
+      <tr><td>14</td><td>Combining forecasts; project workshop</td><td>Notes</td><td>Lab 6</td></tr>
+      <tr class="fin"><td>Finals</td><td></td><td></td><td><b>Final report</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Proposed syllabus &middot; ECON 266 &middot; Lusha Xu</span>
+    <span><a href="teaching.html">Teaching</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
