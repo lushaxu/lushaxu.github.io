@@ -126,6 +126,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
   <h2>About the course</h2>
   <p>How do we know what the macroeconomy is doing, and whether our models are right? This course starts from the data. Students first measure U.S. business cycles and learn the basic time series tools that describe them. They then build and simulate the dynamic AD-AS model, and finally hold the model up against the data. Spreadsheets come first and Python follows, with every lab starting from a template notebook. Twice during the term, students forecast the next GDP release: the grade rewards their reasoning, and the closest number wins a prize. Each student also completes an empirical project of their own.</p>
+  <p class="note">Course design draws on ECON 266 as taught by <a href="https://www.holycross.edu/academics/people/dan-tortorice">Professor Dan Tortorice</a> at Holy Cross.</p>
 
   <div class="road" aria-label="Course parts">
     <div style="background:var(--p1)">Part 1 &bull; Weeks 1&ndash;3<span>Facts</span></div>
@@ -156,10 +157,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <table class="assess">
     <thead><tr><th>Component</th><th>Weight</th><th aria-hidden="true"></th><th>What it involves</th></tr></thead>
     <tbody>
-      <tr><td>Lab assignments</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>6 labs finished from in-class templates; lowest dropped</td></tr>
-      <tr><td>Exam 1</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 6: business cycle facts, random walks, AR/ARMA models, forecasting</td></tr>
-      <tr><td>GDP forecast challenge</td><td>10%</td><td><div class="bar"><i style="width:40%"></i></div></td><td>Two one-page memos forecasting the next GDP release (a quarter&rsquo;s advance estimate, then its revision); graded on reasoning and method, while the closest forecast wins a prize, not points</td></tr>
-      <tr><td>Exam 2</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 10: the dynamic AD-AS model and the Taylor rule</td></tr>
+      <tr><td>Lab assignments</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Six labs from in-class templates; lowest dropped</td></tr>
+      <tr><td>Exam 1</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 6: business cycle facts and time series models</td></tr>
+      <tr><td>GDP forecast challenge</td><td>10%</td><td><div class="bar"><i style="width:40%"></i></div></td><td>Two one-page memos forecasting the next GDP release</td></tr>
+      <tr><td>Exam 2</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 10: dynamic AD-AS model and the Taylor rule</td></tr>
       <tr><td>Participation</td><td>5%</td><td><div class="bar"><i style="width:20%"></i></div></td><td>In-class problems and labs</td></tr>
       <tr><td>Empirical project</td><td>25%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Three stages, below</td></tr>
     </tbody>
@@ -187,25 +188,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <h2>Schedule</h2>
   <div class="scroll">
   <table class="sched">
-    <thead><tr><th>Wk</th><th>Topics &bull; <em>weekly lab in italics</em></th><th>Reading</th><th>Due</th></tr></thead>
+    <thead><tr><th>Wk</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
     <tbody>
       <tr class="part"><td colspan="4" style="background:var(--p1)">Part 1 &bull; Facts</td></tr>
-      <tr><td>1</td><td>Measuring output, prices and jobs; growth rates and logs; data revisions. <em>Lab: FRED in Excel</em></td><td>M: Data</td><td></td></tr>
-      <tr><td>2</td><td>Business cycle facts: trend vs. cycle, volatility, comovement, Okun&rsquo;s law. <em>Lab: detrending in Excel</em></td><td>M: Fluctuations; notes</td><td>Lab 1</td></tr>
-      <tr><td>3</td><td>Difference equations: persistence and stability. <em>Lab: simulating them in Excel</em></td><td>E 1 (selected)</td><td></td></tr>
+      <tr><td>1</td><td>Measuring output, prices and jobs; growth rates and logs; data revisions</td><td>M: Data</td><td></td></tr>
+      <tr><td>2</td><td>Business cycle facts: trend vs. cycle, volatility, comovement, Okun&rsquo;s law</td><td>M: Fluctuations; notes</td><td>Lab 1</td></tr>
+      <tr><td>3</td><td>Difference equations: persistence and stability</td><td>E 1 (selected)</td><td></td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p2)">Part 2 &bull; Time series tools</td></tr>
-      <tr><td>4</td><td>Stationarity, autocorrelation and random walks; when to difference. <em>Lab: Python and FRED</em></td><td>E 2, E 4 (selected)</td><td>Lab 2; <b>Idea memo</b></td></tr>
-      <tr><td>5</td><td>AR and ARMA models; choosing a model with the ACF and PACF. <em>Lab: fitting ARMA models</em></td><td>E 2 (selected)</td><td></td></tr>
+      <tr><td>4</td><td>Stationarity, autocorrelation and random walks; when to difference</td><td>E 2, E 4 (selected)</td><td>Lab 2; <b>Idea memo</b></td></tr>
+      <tr><td>5</td><td>AR and ARMA models; choosing a model with the ACF and PACF</td><td>E 2 (selected)</td><td></td></tr>
       <tr><td>6</td><td>Forecasting with ARMA; measuring forecast accuracy; review; <span class="exam">Exam 1</span></td><td>E 2 (selected)</td><td>Lab 3</td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p3)">Part 3 &bull; Models</td></tr>
-      <tr><td>7</td><td>Short-run models revisited: IS-LM and AD-AS. <em>Lab: catch-up and coding help</em></td><td>M: AD and AS</td><td>Idea meetings</td></tr>
+      <tr><td>7</td><td>Short-run models revisited: IS-LM and AD-AS</td><td>M: AD and AS</td><td>Idea meetings</td></tr>
       <tr><td>8</td><td>The Phillips curve; the dynamic AD-AS model</td><td>M: Dynamic model</td><td>GDP forecast 1</td></tr>
-      <tr><td>9</td><td>Shocks and impulse responses. <em>Lab: simulating the model in Python</em></td><td>M: Dynamic model</td><td>Lab 4; <b>Proposal</b></td></tr>
+      <tr><td>9</td><td>Shocks and impulse responses</td><td>M: Dynamic model</td><td>Lab 4; <b>Proposal</b></td></tr>
       <tr><td>10</td><td>The Taylor rule, and estimating one with FRED data; review; <span class="exam">Exam 2</span></td><td>M: Dynamic model; notes</td><td></td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p4)">Part 4 &bull; Model meets data</td></tr>
-      <tr><td>11</td><td>Has the Phillips curve flattened? Estimating it with FRED data across decades. <em>Lab: estimating the Phillips curve</em></td><td>M: Aggregate supply; notes</td><td>Lab 5</td></tr>
-      <tr><td>12</td><td>Small VARs: forecasting and impulse responses, compared with the model. <em>Lab: a three-variable VAR</em></td><td>E 5 (selected)</td><td>GDP forecast 2</td></tr>
-      <tr><td>13</td><td>Machine learning forecasts: many predictors and the LASSO. <em>Lab: a LASSO forecast</em></td><td>Notes</td><td></td></tr>
+      <tr><td>11</td><td>Has the Phillips curve flattened? Estimating it with FRED data across decades</td><td>M: Aggregate supply; notes</td><td>Lab 5</td></tr>
+      <tr><td>12</td><td>Small VARs: forecasting and impulse responses, compared with the model</td><td>E 5 (selected)</td><td>GDP forecast 2</td></tr>
+      <tr><td>13</td><td>Machine learning forecasts: many predictors and the LASSO</td><td>Notes</td><td></td></tr>
       <tr><td>14</td><td>Combining forecasts; project workshop</td><td>Notes</td><td>Lab 6</td></tr>
       <tr class="fin"><td>Finals</td><td></td><td></td><td><b>Final report</b></td></tr>
     </tbody>
