@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Machine Learning and AI for Economics &mdash; Proposed Syllabus &mdash; Lusha Xu</title>
-<meta name="description" content="Proposed syllabus by Lusha Xu for an undergraduate elective, Machine Learning and AI for Economics, at the College of the Holy Cross: prediction, cause and effect, AI measurement from text, and real-time forecasting, with weekly Python labs and two interactive cases.">
+<meta name="description" content="Proposed syllabus by Lusha Xu for an undergraduate elective, Machine Learning and AI for Economics, at the College of the Holy Cross: Python, regression, variable selection, trees and random forests, clustering, neural networks, text as data and AI, with two interactive cases.">
 <link rel="canonical" href="https://lushaxu.com/ml-econ.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Machine Learning and AI for Economics &mdash; Proposed Syllabus">
-<meta property="og:description" content="A proposed undergraduate elective: predict, cause, measure and real time, with weekly Python labs.">
+<meta property="og:description" content="A proposed undergraduate elective: regression, trees, clustering, neural networks, text as data and AI, taught in Python.">
 <meta property="og:url" content="https://lushaxu.com/ml-econ.html">
 <meta property="og:image" content="https://lushaxu.com/apple-touch-icon.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -157,20 +157,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 
   <h2>About the course</h2>
-  <p>Machine learning finds patterns; economists need to know which ones to trust. This course introduces machine learning and AI through four economic questions: making and testing predictions, telling prediction apart from cause and effect, turning text into data with AI, and reading the economy in real time. Each week starts with a question, students write down what they expect before running anything, and a Python lab follows. No coding experience is assumed.</p>
+  <p>Economists now work with data that are bigger and messier than classic econometrics was built for. This course introduces the main machine learning methods, one at a time: regression, variable selection, trees and random forests, clustering and neural networks, ending with text as data and AI language models. Students learn Python from the first week and apply every method to economic data. No coding experience is assumed.</p>
 
   <div class="road" aria-label="Course parts">
-    <div style="background:var(--p1)">Part 1 &bull; Weeks 1&ndash;5<span>Predict</span></div>
-    <div style="background:var(--p2)">Part 2 &bull; Weeks 6&ndash;9<span>Cause</span></div>
-    <div style="background:var(--p3)">Part 3 &bull; Weeks 10&ndash;12<span>Measure</span></div>
-    <div style="background:var(--p4)">Part 4 &bull; Weeks 13&ndash;15<span>Real time</span></div>
+    <div style="background:var(--p1)">Part 1 &bull; Weeks 1&ndash;3<span>Tools</span></div>
+    <div style="background:var(--p2)">Part 2 &bull; Weeks 4&ndash;8<span>Regression</span></div>
+    <div style="background:var(--p3)">Part 3 &bull; Weeks 9&ndash;11<span>Beyond regression</span></div>
+    <div style="background:var(--p4)">Part 4 &bull; Weeks 12&ndash;13<span>Text and AI</span></div>
   </div>
 
   <h2>Two cases from class</h2>
   <p>Both run in your browser on simulated data.</p>
 
   <article class="case" id="case-loan">
-    <div class="tag"><span class="dot" style="background:var(--p1)"></span>Predict &middot; Week 2</div>
+    <div class="tag"><span class="dot" style="background:var(--p3)"></span>Week 9 &middot; Trees and random forests</div>
     <h3>Watch a computer learn who repays a loan</h3>
     <p class="try">A decision tree learns yes-or-no questions from past borrowers, one at a time, to sort them into approve and decline.</p>
     <div class="ctl"><label for="gbk">Rules learned <input type="range" id="gbk" min="0" max="39" value="0"> <b id="gbkv">0</b></label></div>
@@ -188,7 +188,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </article>
 
   <article class="case" id="case-ai">
-    <div class="tag"><span class="dot" style="background:var(--p3)"></span>Measure &middot; Weeks 10&ndash;12</div>
+    <div class="tag"><span class="dot" style="background:var(--p4)"></span>Week 12 &middot; Text as data</div>
     <h3>Can AI read company reports better than word counting?</h3>
     <p class="try">Economists used to measure business mood by counting words from a list, like &ldquo;strong&rdquo; or &ldquo;declined&rdquo;, in company reports. An AI reads each sentence instead.</p>
     <div class="ctl">Read the reports by <span class="seg" id="xamode" role="group" aria-label="How the reports are read"><button data-v="words" aria-pressed="true">Counting words</button><button data-v="ai" aria-pressed="false">Asking an AI</button></span></div>
@@ -205,20 +205,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
   <h2>Learning goals</h2>
   <ul class="cols">
-    <li>Tell predicting an outcome, finding a cause and measuring something apart, and choose a method for each.</li>
-    <li>Build and test simple machine-learning models in Python, judging them on data they have not seen.</li>
-    <li>Explain why a good prediction is not proof of cause and effect, and estimate a simple effect with control variables.</li>
-    <li>Turn text into economic data with word counts and AI models, and check the results against people.</li>
-    <li>Make simple forecasts of economic data and compare them with a basic benchmark.</li>
-    <li>Explain results and their limits clearly to someone without a technical background.</li>
+    <li>Work with economic data in Python: clean it, visualize it and share reproducible notebooks.</li>
+    <li>Choose an appropriate machine learning method for the question and the data.</li>
+    <li>Fit and interpret regression, classification, tree-based and clustering models.</li>
+    <li>Evaluate models on data they have not seen, and explain their limits.</li>
+    <li>Turn text into economic data with word counts and AI language models, and check the results.</li>
+    <li>Explain an analysis clearly to someone without a technical background.</li>
   </ul>
 
   <h2>Materials</h2>
   <ul>
-    <li>James, Witten, Hastie, Tibshirani and Taylor, <i>An Introduction to Statistical Learning with Applications in Python</i>, free online (<b>ISLP</b>). Selected chapters.</li>
-    <li>Hyndman and Athanasopoulos, <i>Forecasting: Principles and Practice</i>, 3rd ed., free online (<b>FPP</b>). Selected chapters.</li>
-    <li>Short journal readings, listed in the schedule.</li>
-    <li>Python in free cloud notebooks, with data from FRED, SEC EDGAR, loan-level credit data and the 401(k) eligibility data.</li>
+    <li>James, Witten, Hastie, Tibshirani and Taylor, <i>An Introduction to Statistical Learning with Applications in Python</i>, free online (<b>ISLP</b>).</li>
+    <li>Short readings for the text and AI weeks, listed in the schedule.</li>
+    <li>Python in free cloud notebooks, with data from FRED, SEC EDGAR and loan-level credit data.</li>
   </ul>
 
   <h2>Assessment</h2>
@@ -237,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <h2>Final project</h2>
   <p>Each student answers one economic question with the methods of the course. The project grows in three stages, each built on feedback from the last.</p>
   <div class="stages">
-    <div class="stage"><h3><span>1 &bull; Idea</span><span>Week 6</span></h3><p>A one-page idea, then a meeting with me to agree on a direction.</p></div>
+    <div class="stage"><h3><span>1 &bull; Idea</span><span>Week 5</span></h3><p>A one-page idea, then a meeting with me to agree on a direction.</p></div>
     <span class="arrow" aria-hidden="true">&#9654;</span>
     <div class="stage"><h3><span>2 &bull; Proposal</span><span>Week 9</span></h3><p>A full proposal settling the question, data and method.</p></div>
     <span class="arrow" aria-hidden="true">&#9654;</span>
@@ -256,25 +255,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <table class="sched">
     <thead><tr><th>Wk</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead>
     <tbody>
-      <tr class="part"><td colspan="4" style="background:var(--p1)">Part 1 &bull; Predict</td></tr>
-      <tr><td>1</td><td>Introduction to machine learning in economics</td><td>Mullainathan &amp; Spiess (2017); Varian (2014)</td><td></td></tr>
-      <tr><td>2</td><td>Model evaluation: overfitting, training and test sets, cross-validation <a href="#case-loan">See the case &rarr;</a></td><td>ISLP ch. 2, 5.1</td><td></td></tr>
-      <tr><td>3</td><td>Linear regression and regularization (ridge, lasso)</td><td>ISLP ch. 3, 6.2</td><td></td></tr>
-      <tr><td>4</td><td>Classification: logistic regression</td><td>ISLP ch. 4</td><td></td></tr>
-      <tr><td>5</td><td>Tree-based methods: decision trees and random forests</td><td>ISLP ch. 8</td><td>Problem set 1</td></tr>
-      <tr class="part"><td colspan="4" style="background:var(--p2)">Part 2 &bull; Cause</td></tr>
-      <tr><td>6</td><td>Prediction vs. causal inference</td><td>Kleinberg et al. (2015)</td><td><b>Project idea</b></td></tr>
-      <tr><td>7</td><td>Causal inference with control variables</td><td>Belloni, Chernozhukov &amp; Hansen (2014)</td><td></td></tr>
-      <tr><td>8</td><td>Heterogeneous treatment effects</td><td>Athey &amp; Imbens (2017)</td><td></td></tr>
-      <tr><td>9</td><td>Algorithmic fairness</td><td>Obermeyer et al. (2019)</td><td>Problem set 2; <b>Proposal</b></td></tr>
-      <tr class="part"><td colspan="4" style="background:var(--p3)">Part 3 &bull; Measure</td></tr>
-      <tr><td>10</td><td>Text as data: dictionary methods <a href="#case-ai">See the case &rarr;</a></td><td>Gentzkow, Kelly &amp; Taddy (2019); Loughran &amp; McDonald (2011)</td><td></td></tr>
-      <tr><td>11</td><td>Large language models</td><td>Korinek (2023); Huang, Wang &amp; Yang (2023)</td><td></td></tr>
-      <tr><td>12</td><td>Validating AI-based measures</td><td>Xu (2026)</td><td>Problem set 3</td></tr>
-      <tr class="part"><td colspan="4" style="background:var(--p4)">Part 4 &bull; Real time</td></tr>
-      <tr><td>13</td><td>Time-series forecasting</td><td>FPP ch. 1, 5</td><td></td></tr>
-      <tr><td>14</td><td>Nowcasting</td><td>Bok et al. (2018); Xu (2026)</td><td></td></tr>
-      <tr><td>15</td><td>Communicating model results; project workshop</td><td>Mitchell et al. (2019)</td><td>Problem set 4</td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p1)">Part 1 &bull; Tools</td></tr>
+      <tr><td>1</td><td>Syllabus, introduction, Python</td><td>Syllabus</td><td></td></tr>
+      <tr><td>2</td><td>Basics of programming in Python</td><td>ISLP 2</td><td></td></tr>
+      <tr><td>3</td><td>Reproducible research and data visualization</td><td></td><td></td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p2)">Part 2 &bull; Regression</td></tr>
+      <tr><td>4</td><td>Linear regression</td><td>ISLP 3.1</td><td>Problem set 1</td></tr>
+      <tr><td>5</td><td>Polynomial regression</td><td>ISLP 3.2</td><td><b>Project idea</b></td></tr>
+      <tr><td>6</td><td>Logistic regression</td><td>ISLP 4.3</td><td>Problem set 2</td></tr>
+      <tr><td>7</td><td>Evaluating performance</td><td>ISLP 5</td><td></td></tr>
+      <tr><td>8</td><td>Variable selection</td><td>ISLP 6</td><td>Problem set 3</td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p3)">Part 3 &bull; Beyond regression</td></tr>
+      <tr><td>9</td><td>Trees and random forests <a href="#case-loan">See the case &rarr;</a></td><td>ISLP 8.1, 8.2</td><td><b>Proposal</b></td></tr>
+      <tr><td>10</td><td>Tuning and clustering</td><td>ISLP 12.4</td><td></td></tr>
+      <tr><td>11</td><td>Neural networks</td><td>ISLP 10.1, 10.2</td><td>Problem set 4</td></tr>
+      <tr class="part"><td colspan="4" style="background:var(--p4)">Part 4 &bull; Text and AI</td></tr>
+      <tr><td>12</td><td>Text as data <a href="#case-ai">See the case &rarr;</a></td><td>Gentzkow, Kelly &amp; Taddy (2019)</td><td></td></tr>
+      <tr><td>13</td><td>AI language models; project workshop</td><td>Korinek (2023)</td><td></td></tr>
       <tr class="fin"><td>Finals</td><td>Project presentations</td><td></td><td><b>Final report</b></td></tr>
     </tbody>
   </table>
