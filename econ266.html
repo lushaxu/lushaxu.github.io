@@ -43,8 +43,6 @@ p{margin:0 0 12px}
 .kick{font:300 13px var(--head);letter-spacing:.14em;text-transform:uppercase;color:#E8DEF7;margin:26px 0 8px}
 .band h1{font-weight:600;font-size:clamp(32px,5vw,46px);color:#fff}
 .sub{font:300 18px var(--head);color:#F3EEFA;margin-top:8px}
-.pdf{display:inline-block;margin-top:18px;background:#fff;color:var(--purple);font:600 15px var(--head);padding:10px 18px;border-radius:8px;text-decoration:none}
-.pdf:hover{background:var(--purple-light)}
 
 /* at a glance */
 .glance{background:var(--purple-light);border-radius:10px;padding:16px 20px;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:15.5px}
@@ -100,7 +98,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .sched td:nth-child(3),.sched td:nth-child(4){width:auto}
   .scroll{overflow-x:auto}
 }
-@media print{.top,.pdf{display:none}.band,.road div,.sched tr.part td,.stage h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.top{display:none}.band,.road div,.sched tr.part td,.stage h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -112,7 +110,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="kick">College of the Holy Cross &nbsp;&bull;&nbsp; Economics and Accounting</div>
     <h1>Quantitative Macroeconomics</h1>
     <div class="sub">ECON 266</div>
-    <a class="pdf" href="ECON266_Syllabus.pdf" target="_blank" rel="noopener">Download PDF &#8599;</a>
   </div>
 </header>
 
