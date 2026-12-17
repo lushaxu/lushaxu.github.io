@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning and AI for Economic Analysis</title>
+<meta name="claude:search" content="A concise interactive syllabus for a graduate course on machine learning and AI in economics. It opens with four everyday economic questions, then shows the weeks of the semester, two simple interactive cases (a decision tree learning loan rules, and an AI reading company reports), grading, and the full syllabus in expandable sections. Deep purple header band over clean white pages.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  scholarly and plain, for readers without a machine learning background
+   IDEA   a course booklet that opens with four everyday questions
+   PICTURE two cases: a decision tree that grows as it learns loan rules, and a business mood line from counting words against one from an AI
+   COLOUR  deep purple band, white pages, coral for defaults and bad news; one colour per part
+   TYPE    Fraunces titles, IBM Plex Sans text */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120e17);--ink:light-dark(#1c1424,#eee9f4);--muted:light-dark(#5f566b,#a99fb6);
+--line:light-dark(#e5e0eb,#2d2637);--panel:light-dark(#f6f3f9,#1b1622);--hero:light-dark(#3a1669,#2a1050);
+--acc:light-dark(#e4512e,#ff7a57);--btn:light-dark(#3a1669,#b8a4f2);--btnink:light-dark(#ffffff,#1a0f2a);
+--p1:light-dark(#5b3fd0,#a996ff);--p2:light-dark(#c2306c,#ff86b2);--p3:light-dark(#b25c06,#ffb062);--p4:light-dark(#1b72b5,#6cc0ff);
+--h1:#b9a8ff;--h2:#ff95bd;--h3:#ffbe76;--h4:#7fd0ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px}a{color:var(--p1)}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px);border-top:1px solid var(--line)}
+.lede{font-size:18.5px;max-width:68ch}
+.small{font-size:13.5px;color:var(--muted)}
+.fig{position:relative;min-height:300px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+/* header */
+.hero{background:var(--hero);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 18px}
+.hero .kick{color:#d9cdf2;font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);max-width:21ch;color:#fff}
+#mapbox{position:relative;margin-top:28px}#mapbox svg{display:block;width:100%;overflow:visible}
+.st{cursor:pointer;outline:none}.st:focus-visible circle.ring{stroke:#fff;stroke-width:3}
+.maphint{color:#cbbde6;font-size:13.5px;margin:6px 0 0}
+.hero .deck{font-size:18.5px;max-width:62ch;color:#efe8fb;margin:16px 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:#d9cdf2;font-size:15px;margin-bottom:8px}
+.facts b{color:#fff;font-weight:500}
+#mapbox{position:relative;margin-top:10px}#mapbox svg{display:block;width:100%;overflow:visible}
+.st{cursor:pointer;outline:none}.st:focus-visible circle.ring{stroke:var(--acc);stroke-width:4}
+.maphint{color:#cbbde6;font-size:13.5px;margin:6px 0 0}
+/* section links */
+nav.toc{display:flex;gap:4px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.toc a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.toc a:hover,nav.toc a.on{background:var(--panel);color:var(--p1)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+/* overview */
+.parts{border-top:2px solid var(--ink);margin-top:22px}
+.part{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.25fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.part .nm{font-family:Fraunces,serif;font-size:24px;font-weight:600;display:flex;align-items:baseline;gap:10px}
+.part .wk{display:block;font:13.5px "IBM Plex Sans";color:var(--muted);margin-top:4px}
+.part .q{font-family:Fraunces,serif;font-size:20px;line-height:1.3}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.c1{--c:var(--p1)}.c2{--c:var(--p2)}.c3{--c:var(--p3)}.c4{--c:var(--p4)}
+.path{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:28px}
+.path div{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px}
+.path div.me{background:var(--hero);color:#fff}.path div.me b{color:#fff}
+.path span{font-size:22px;color:var(--muted)}
+/* info grid */
+dl.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:18px 0 0;border-top:2px solid var(--ink)}
+dl.info div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dl.info dt{color:var(--muted);font-size:15px}dl.info dd{margin:0}
+.desc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;margin-top:34px}
+.desc h3{margin-bottom:10px}
+/* outcomes */
+ol.out{margin:18px 0 0;padding:0;list-style:none;counter-reset:o;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink)}
+ol.out li{counter-increment:o;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);position:relative}
+ol.out li::before{content:counter(o);position:absolute;left:0;top:10px;font:600 20px Fraunces,serif;color:var(--p1)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-weight:500;font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.al td.m,table.al th.m{text-align:center;width:11%}
+.m .f{color:var(--p1);font-size:20px;line-height:1}.m .h{color:var(--muted);font-size:18px}
+/* demos */
+.demo{margin-top:46px;padding-top:30px;border-top:2px solid var(--ink)}
+.demo .tag{font-size:14.5px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.demo h3{font-size:clamp(23px,2.5vw,29px);max-width:30ch}
+.demo .try{max-width:72ch;margin:10px 0 16px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.bench.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.panel{background:var(--panel);border-radius:14px;padding:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.ctl label{font-size:15px;display:flex;align-items:center;gap:10px}
+input[type=range]{width:min(260px,60vw);accent-color:var(--p1);height:28px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;border-right:1px solid var(--line);background:none;color:var(--ink);padding:0 14px;min-height:40px;font:15px "IBM Plex Sans";cursor:pointer}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.btn{border:1px solid var(--btn);background:var(--btn);color:var(--btnink);border-radius:10px;padding:0 16px;min-height:42px;font:500 15px "IBM Plex Sans";cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.read{font-size:15px;margin-top:10px;min-height:3em}
+.read b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+.notice{font-size:15.5px;margin-top:16px;max-width:78ch}
+.notice b{font-weight:600}
+details.code{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+details.code summary{cursor:pointer;padding:12px 14px;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary::after{content:"Show code";color:var(--p1);font-size:14px}
+details.code[open] summary::after{content:"Hide code"}
+details.code pre{margin:0;padding:14px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 12px 12px}
+.copy{float:right;margin:8px 8px 0 0}
+.bars{display:grid;gap:3px;font-size:13.5px}
+.br{display:grid;grid-template-columns:34px minmax(0,1fr) 48px;gap:8px;align-items:center}
+.br .tr{position:relative;height:16px;background:var(--bg);border-radius:4px}
+.br .tr .z{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.br .tr .v{position:absolute;top:3px;height:10px;border-radius:3px}
+.br .tr .t{position:absolute;top:-3px;width:3px;height:22px;background:var(--ink);border-radius:2px}
+.br span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fig canvas{border-radius:10px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat span{font-size:15px;color:var(--muted)}.stat b{font:600 clamp(30px,3.4vw,40px)/1 Fraunces,serif;font-variant-numeric:tabular-nums}
+table.num td.n,table.num th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* extraction demo */
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;font:15px "IBM Plex Sans";cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.filing{font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.7;background:var(--bg);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
+.filing .hd{font:13.5px "IBM Plex Sans";color:var(--muted);margin-bottom:8px}
+.filing mark{background:transparent;color:inherit;border-bottom:2px solid var(--line);transition:background .2s}
+.filing mark.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-bottom-color:var(--acc)}
+.fields tr{cursor:pointer}.fields tr.on td{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.badge{display:inline-block;font-size:12.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.ok{color:var(--p4);font-weight:600}.bad{color:var(--acc);font-weight:600}
+/* the two cases */
+.demo.second{margin-top:56px!important}.demo h4{margin:0;font:600 17px "IBM Plex Sans",sans-serif}
+.uses{font-size:15px;color:var(--muted);margin:2px 0 14px}
+.score{margin:auto 0 0;padding-top:16px;font-size:16px}.score b{font:600 40px/1 Fraunces,serif;margin-right:4px;font-variant-numeric:tabular-nums}
+.ctl label.big{font-size:17px;font-weight:500}.ctl label.big input{width:min(380px,62vw)}
+.side .stat b{font-size:clamp(34px,3.6vw,46px)}.side .stat.new b{color:var(--acc)}
+.legend i.sw{width:12px;height:12px;border-radius:2px;opacity:.35}
+.lab.big{font-size:17px;font-weight:500}.stat.ai b{color:var(--p3)}.side .ex{margin-top:6px}.side .ex span{font-size:16px}.ex em.wrong{font-style:normal;color:var(--acc);margin-left:8px}
+.def{font-size:14.5px;color:var(--muted);margin:2px 0 4px;line-height:1.45}.def b{color:var(--ink);font-weight:600}.stat span small{display:block;font-size:13px;margin-top:2px;opacity:.85}
+.ex u{text-decoration:none;background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:3px;padding:0 2px}.ex em.right{font-style:normal;color:var(--p4);margin-left:6px}
+#xaagree.words{color:var(--acc)}#xaagree.ai{color:var(--p3)}
+.src{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:78ch;line-height:1.5}.src a{color:inherit}
+.ex .nt{color:var(--muted)}
+@media (min-width:900px){#demo-ai .fig{min-height:450px!important}}
+.panel.one{max-width:820px;padding:20px 22px}.panel.one .tree{gap:34px}.panel.one .node{font-size:16px;padding:9px 14px}
+.panel.one .dots i{width:10px;height:10px}.panel.one .cnt{font-size:13.5px}.panel.one .tg{font-size:14px}.panel.one .score{text-align:center}
+.tree{position:relative;display:grid;gap:30px;padding-top:4px}.tree>*:not(svg){position:relative;z-index:1}
+svg.wires{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.node{justify-self:center;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:7px 11px;font-size:14.5px;font-weight:500;text-align:center;max-width:100%;text-wrap:balance}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tb{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-content:start}.tb>.node{max-width:96%}
+.lvs{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}
+.leaf{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 6px 6px;text-align:center}
+.leaf.no{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--bg))}
+.leaf .tg{display:block;font-size:12.5px;font-weight:600;color:var(--p4)}.leaf.no .tg{color:var(--acc)}
+.dots{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin:6px 0 5px;min-height:9px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--p1);opacity:.4}.dots i.d{background:var(--acc);opacity:1}
+.cnt{display:block;font-size:12px;color:var(--muted);line-height:1.3}.cnt em{font-style:normal;color:var(--acc)}
+.legend i.pt{width:11px;height:11px;border-radius:50%}.legend i.dash{width:24px;background:none;border-top:2px dashed var(--ink);height:0}
+.read.big{font-size:18px;max-width:72ch;margin-top:14px;min-height:3.4em}
+.bench.ai{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);align-items:stretch}
+.ctl .lab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px}
+ul.ex{list-style:none;margin:8px 0 0;padding:0}ul.ex li{padding:14px 0;border-top:1px solid var(--line)}
+ul.ex span{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1.4}ul.ex b{display:block;font-size:14.5px;margin-top:6px}
+ul.ex .gd{color:var(--p4)}ul.ex .bd{color:var(--acc)}
+@media(max-width:900px){.bench.ai{grid-template-columns:minmax(0,1fr)}}
+/* schedule */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.sched{border-top:2px solid var(--ink)}
+.wkr{display:grid;grid-template-columns:110px minmax(0,1.35fr) minmax(0,1.15fr) 150px;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.wkr .n{font:600 17px Fraunces,serif;display:flex;gap:8px;align-items:center}
+.wkr h3{font-size:19px;margin-bottom:6px}.wkr .q{color:var(--muted);font-style:italic;margin-bottom:6px}
+.wkr .rd{font-size:15px}.wkr .rd p{margin:0 0 6px}.wkr .due{font-size:15px}
+.wkr .due b{color:var(--acc);font-weight:600}
+.wkr.flash{animation:fl 1.6s ease-out}
+.wkr[hidden]{display:none}
+@keyframes fl{0%{background:color-mix(in srgb,var(--acc) 24%,transparent)}100%{background:transparent}}
+.dlink{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;margin-top:4px}
+/* assessment */
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:18px 0 10px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden}
+.alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink);margin-top:18px}
+.alist div{padding:14px 0;border-bottom:1px solid var(--line)}
+.alist h3{font-size:19px;display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.alist h3 span{font-family:"IBM Plex Sans";font-weight:600;color:var(--p1)}
+.final{background:var(--hero);color:#fff;border-radius:16px;padding:22px 24px;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+.final h3{color:#fff;font-size:24px}.final p{color:#efe8fb;margin:0}
+.scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.scale div{background:var(--panel);border-radius:10px;padding:10px;text-align:center;font-size:14.5px;font-variant-numeric:tabular-nums}
+.scale b{display:block;font:600 20px Fraunces,serif}
+/* policies, readings */
+.pol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink)}
+.pol div{padding:16px 0;border-bottom:1px solid var(--line)}.pol h3{font-size:19px;margin-bottom:8px}
+.texts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 26px}
+.texts div{background:var(--panel);border-radius:12px;padding:16px}
+.texts h3{font-size:18px;margin-bottom:6px}
+ol.refs{padding-left:1.3em;columns:2;column-gap:40px;font-size:15px}
+ol.refs li{break-inside:avoid;margin-bottom:10px;scroll-margin-top:80px}
+ol.refs li:target{background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.bio{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.bio ul{margin:0;padding-left:1.1em}.bio li{margin-bottom:8px}
+footer{background:var(--hero);color:#d9cdf2;padding:28px max(5vw,16px);font-size:14.5px}
+footer b{color:#fff;font-weight:500}
+.dtabs{margin:20px 0 0}#demos .demo{margin-top:18px}
+details.more{border-top:1px solid var(--line)}details.more:last-of-type{border-bottom:1px solid var(--line)}
+details.more>summary{cursor:pointer;list-style:none;padding:18px 0;font:600 clamp(19px,2vw,22px)/1.25 Fraunces,serif;display:flex;justify-content:space-between;align-items:center;gap:16px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"+";font:400 28px/1 "IBM Plex Sans";color:var(--p1)}details.more[open]>summary::after{content:"\2212"}
+details.more>.body{padding:0 0 28px}
+ol.refs li.flash{animation:fl 1.6s ease-out}
+@media(max-width:900px){.part{grid-template-columns:minmax(0,1fr)}.desc,.bio,.final{grid-template-columns:minmax(0,1fr)}
+ .bench,.bench.wide{grid-template-columns:minmax(0,1fr)}.texts{grid-template-columns:minmax(0,1fr)}
+ .wkr{grid-template-columns:90px minmax(0,1fr)}.wkr .rd,.wkr .due{grid-column:2}}
+@media(max-width:700px){dl.info,ol.out,.alist,.pol{grid-template-columns:minmax(0,1fr)}ol.refs{columns:1}
+ .path{grid-template-columns:minmax(0,1fr)}.path span{transform:rotate(90deg);justify-self:center}
+ dl.info div{grid-template-columns:minmax(0,1fr);gap:2px}.scale{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13.5px}.wkr{grid-template-columns:minmax(0,1fr)}.wkr .rd,.wkr .due{grid-column:auto}
+ .stack div span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wkr.flash{animation:none}.filing mark{transition:none}}
+@media print{.maphint{display:none!important}nav.toc,.ctl,.filters,details.code,.btn,.tabs,.maphint{display:none!important}
+ body{background:#fff;color:#000}.band{break-inside:avoid-page}.hero,.final,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="kick">Proposed graduate course · M.S. in Economics with Quantitative and AI Methods · Texas Christian University</div>
+  <h1>Machine Learning and AI for Economic Analysis</h1>
+  <p class="deck">Machine learning finds patterns. Economists need to know which ones to trust. This course teaches both, in four parts.</p>
+  <div class="facts"><span>Instructor <b>Lusha Xu</b></span><span><b>3</b> credits</span><span>Master's level</span><span>Weekly Python labs</span></div>
+  <div id="mapbox"><svg id="map" role="img" aria-label="Course map: fifteen weeks in four parts, Predict, Cause, Measure and Real time, ending with the model audit and defense"></svg></div>
+  <p class="maphint">The semester as a route map. Each color is one part of the course; filled stations have a case on this page. Select a station to jump to that week.</p>
+ </div>
+</header>
+
+<nav class="toc scroll" aria-label="Sections">
+ <a href="#top">Introduction</a><a href="#glance">The semester</a><a href="#demos">Two cases</a><a href="#assessment">Assessment</a><a href="#syllabus">Full syllabus</a>
+</nav>
+
+<main>
+<section class="band" id="glance" style="border-top:0"><div class="wrap">
+ <h2>The semester</h2>
+ <p class="lede">Fifteen weeks, four parts. A lecture and a Python lab every week.</p>
+ <p class="small" style="margin-top:6px">Builds on ECON 40333 (prediction in R), adding causal inference, AI measurement and real-time forecasting in Python. No prior Python needed.</p>
+ <details class="more" id="full-schedule"><summary>Full weekly schedule: readings, labs and due dates</summary><div class="body">
+  <div class="filters seg" id="filt" role="group" aria-label="Filter weeks by part"></div>
+  <div class="sched" id="sched"></div>
+ </div></details>
+</div></section>
+
+<section class="band" id="demos"><div class="wrap">
+ <h2>When can we trust a model?</h2>
+ <p class="lede">Two cases from class, on simulated data.</p>
+
+ <article class="demo" id="demo-loan">
+  <div class="tag"><span class="dot c1"></span>Predict</div>
+  <h3>Watch a computer learn who repays a loan</h3>
+  <p class="try">A decision tree learns yes-or-no questions from past borrowers, one at a time, to sort them into approve and decline.</p>
+  <div class="ctl"><label for="gbk" class="big">Rules learned <input type="range" id="gbk" min="0" max="39" value="0"> <b id="gbkv" class="mono">0</b></label></div>
+  <div class="bench wide">
+   <div class="panel"><div class="legend"><span><i class="sw" style="--c:var(--acc);opacity:1"></i>decline</span><span><i class="sw" style="--c:var(--p1);opacity:.5"></i>approve</span><span><i style="--c:var(--ink)"></i>newest question</span></div><div class="fig" style="min-height:380px"><svg id="gbtree" role="img" aria-label="The rules learned so far, drawn as a decision tree"></svg></div></div>
+   <div class="panel side">
+    <p class="def">Correct decision = <b>approve</b> someone who repays, or <b>decline</b> someone who defaults.</p>
+    <div class="stat"><span>Correct on past loans<small>borrowers it learned from</small></span><b id="gbpast"></b></div>
+    <div class="stat new"><span>Correct on new applicants<small>borrowers it has never seen</small></span><b id="gbfresh"></b></div>
+    <div class="legend" style="margin-top:14px"><span><i style="--c:var(--ink)"></i>past loans</span><span><i style="--c:var(--acc)"></i>new applicants</span></div>
+    <div class="fig" style="min-height:170px"><svg id="gbcurve" role="img" aria-label="Share of correct decisions against the number of rules, for past loans and new applicants"></svg></div>
+   </div>
+  </div>
+  <p class="read big" id="gbread" aria-live="polite"></p>
+ </article>
+
+ <article class="demo second" id="demo-ai">
+  <div class="tag"><span class="dot c3"></span>Measure</div>
+  <h3>Can AI read company reports better than word counting?</h3>
+  <p class="try">Economists used to measure business mood by counting words from a list, like “strong” or “declined”, in company reports. An AI reads each sentence instead.</p>
+  <div class="ctl"><div class="lab big">Read the reports by <span class="seg" id="xamode" role="group" aria-label="How the reports are read"><button data-v="words" aria-pressed="true">Counting words</button><button data-v="ai" aria-pressed="false">Asking an AI</button></span></div></div>
+  <div class="bench wide">
+   <div class="panel"><div class="legend"><span><i class="dash"></i>what people say</span><span><i id="xaleg" style="--c:var(--acc)"></i><span id="xaline">Word-count measure</span></span><span>share of reports with good news</span></div><div class="fig" style="min-height:340px"><svg id="xachart" role="img" aria-label="Share of reports read as good news over six years, against what people say"></svg></div></div>
+   <div class="panel side">
+    <div class="stat"><span>Agrees with people<small>share of sentences labeled the same way</small></span><b id="xaagree"></b></div>
+    <ul class="ex" id="xaex"></ul>
+   </div>
+  </div>
+  <p class="read big" id="xaread" aria-live="polite"></p>
+  <p class="src">Simulated data. Accuracy levels are close to published comparisons of a finance word list (<a href="#ref-lm11">Loughran &amp; McDonald, 2011</a>) and an AI model (<a href="#ref-hwy23">Huang, Wang &amp; Yang, 2023</a>) on sentences labeled by researchers.</p>
+  <p class="notice">My research uses AI to read 60,236 real SEC filings.</p>
+ </article>
+
+
+</div></section>
+
+<section class="band" id="assessment"><div class="wrap">
+ <h2>Grades reward thinking, not just output</h2>
+ <p class="lede">Grades reward what AI can't do for you: your first attempt, your judgment, and defending your work.</p>
+ <div class="alist" id="alist"></div>
+ <div class="final">
+  <div><h3>Final exercise: model audit and defense</h3></div>
+  <div><p>Students audit another team's model by hand, then defend their own in a ten-minute conversation. No AI.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="syllabus"><div class="wrap">
+ <h2>Full syllabus details</h2>
+ <p class="lede">The complete syllabus. Open any section.</p>
+ <details class="more" id="info"><summary>Course information and description</summary><div class="body">
+ <dl class="info">
+  <div><dt>Course</dt><dd>Machine Learning and AI for Economic Analysis</dd></div>
+  <div><dt>Program</dt><dd>M.S. in Economics with Quantitative and AI Methods</dd></div>
+  <div><dt>Credits</dt><dd>3 credit hours, graduate</dd></div>
+  <div><dt>Format</dt><dd>One lecture and one hands-on lab each week, 15 weeks plus a final evaluative exercise</dd></div>
+  <div><dt>Instructor</dt><dd>Lusha Xu</dd></div>
+  <div><dt>Contact</dt><dd>Email, answered within 24 hours on weekdays</dd></div>
+  <div><dt>Office hours</dt><dd>Two hours a week in person, plus appointments by video</dd></div>
+  <div><dt>Meetings and room</dt><dd>Set when the department schedules the course</dd></div>
+  <div><dt>Prerequisites</dt><dd>Graduate econometrics (may be taken at the same time), probability and matrix algebra</dd></div>
+  <div><dt>Final evaluative exercise</dt><dd>Model audit and defense, in the scheduled final-exam period</dd></div>
+ </dl>
+ <div class="desc">
+  <div><h3>Catalog description</h3><p>Machine-learning and AI methods for economic questions: prediction and validation, high-dimensional regression, tree ensembles and neural networks, causal inference with machine learning, text and large language models as measurement tools, and real-time forecasting. Taught in Python through weekly labs with economic data.</p></div>
+  <div><h3>What this section of the course is like</h3>
+   <p>Economists now meet machine learning everywhere: in the papers they read, the data they are handed and the AI tools on their screens. This course teaches you to use these methods as an economist, which means knowing what a model is good for, what it cannot do, and how to check.</p>
+   <p>Each week opens with an economic question. Before we run anything, you write down what you expect the model to do; then we run it, compare your intuition with the result, and connect what we learned back to the question. You build every method in Python, first in small pieces from scratch and then with standard libraries, so the code is never a black box. You leave with a portfolio of reproducible notebooks and a project you can defend.</p></div>
+ </div>
+</div></details>
+ <details class="more" id="outcomes"><summary>Learning outcomes and where they are assessed</summary><div class="body">
+ <ol class="out" id="outl"></ol>
+ <h3 style="margin:34px 0 4px">Where each outcome is assessed</h3>
+ <p class="small">A filled dot means the assessment is designed around the outcome; an open dot means it depends on the project topic.</p>
+ <div class="scroll"><table class="al" id="align"></table></div>
+</div></details>
+ <details class="more" id="grading"><summary>Grading scale</summary><div class="body"><div class="scale" id="scale"></div></div></details>
+ <details class="more" id="policies"><summary>Course policies</summary><div class="body">
+ <div class="pol">
+  <div><h3>AI is a tool here, and every use is disclosed</h3><p>You may use generative AI in labs, problem sets, the replication and the project. Each problem set has three steps: write your own baseline first, then consult AI if it helps, then submit a one-page memo on what changed, what the AI got wrong and why you kept or rejected each suggestion. Every submission ends with a short statement of which tool you used, for what, and what you changed. The concept checks and the final audit and defense are AI-free by design, because they assess the reasoning you carry with you. If you are unsure whether a use is appropriate, ask me first.</p></div>
+  <div><h3>Every notebook must reproduce its own numbers</h3><p>Submissions are notebooks that run from top to bottom in a fresh session: fixed random seeds, a requirements file, and data loaded by code rather than by hand. I re-run a sample of submissions each week. Reproducibility is part of the grade because it is part of the job.</p></div>
+  <div><h3>Two flex extensions, no explanation needed</h3><p>Each student has two 48-hour extensions for problem sets or the replication; email me before the deadline to use one. Beyond those, late work is not accepted except as required by TCU's Official University Absence Policy. Extensions do not apply to the final project or the final evaluative exercise.</p></div>
+  <div><h3>Labs happen in the room</h3><p>Labs and concept checks take place in class, so the two lowest lab scores are dropped to cover ordinary absences. Absences covered by the Official University Absence Policy are excused, and I will arrange make-up work.</p></div>
+  <div><h3>No one needs a paid subscription or a powerful laptop</h3><p>All work runs in free cloud notebooks, and the language-model labs use open-weight models. Bring a laptop to every lab; phones stay away during lectures.</p></div>
+  <div><h3>Access, accommodation and conduct</h3><p>If you need accommodations, please contact TCU's Student Access and Accommodation office as early as you can and let me know; I am glad to work with you. TCU's academic conduct policies apply. Collaboration is encouraged in labs; problem sets, the replication memo and the audit are individual. Cite any code or data you did not write.</p></div>
+ </div>
+</div></details>
+ <details class="more" id="materials"><summary>Materials and readings</summary><div class="body">
+ <div class="texts">
+  <div><h3>Core texts, free online</h3><p>James, Witten, Hastie, Tibshirani and Taylor, <i>An Introduction to Statistical Learning with Applications in Python</i> (ISLP). Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, <i>Applied Causal Inference Powered by ML and AI</i>. Jurafsky and Martin, <i>Speech and Language Processing</i>, 3rd edition draft.</p></div>
+  <div><h3>Software</h3><p>Python 3 in Jupyter notebooks: NumPy, pandas, scikit-learn, statsmodels, PyTorch, DoubleML, EconML and Hugging Face Transformers.</p></div>
+  <div><h3>Data</h3><p>FRED-MD and ALFRED real-time vintages from the St. Louis Fed, SEC EDGAR filings, and the 401(k) eligibility data distributed with DoubleML.</p></div>
+ </div>
+ <h3 style="margin-bottom:12px">Readings</h3>
+ <ol class="refs" id="refs"></ol>
+</div></details>
+ <details class="more" id="instructor"><summary>About the instructor</summary><div class="body">
+ <div class="bio">
+  <div>
+   <p>I am a Ph.D. candidate in Economics at the University of California, Riverside, finishing in June 2027, and I am completing an M.S. in Statistics there as well. My research uses large language models to extract 38 economic measures from 60,236 SEC 10-K and 10-Q filings, dates them to the day each filing became public, and builds weekly indices that improve real-time forecasts of GDP. Over 2013–2019, bridging these indices cut the mean squared forecast error of an autoregressive benchmark by 17% for current-quarter GDP growth and 18% one quarter ahead, averaged over weeks 5–13. Weeks 12 and 14 of this course grow directly out of that work.</p>
+   <p>I teach by starting from a question students can answer by intuition, then showing where the model agrees or disagrees with them. In a course like this one, that means students write down what they expect before they press run.</p>
+  </div>
+  <div><ul>
+   <li>Instructor of record: Introduction to Microeconomics (Summer 2023, Summer 2025) and Intermediate Microeconomic Theory II (Summer 2024), UC Riverside</li>
+   <li>Teaching assistant from introductory courses to Ph.D. macroeconomic theory, including the Python labs of Forecasting in Business and Economics</li>
+   <li>Outstanding Teaching Assistant Award, UC Riverside, 2024–25</li>
+   <li>Lead Consultant, Graduate Quantitative Methods Center, helping researchers across disciplines choose and implement quantitative methods (2025–26)</li>
+  </ul></div>
+ </div>
+</div></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>Proposed syllabus</b> prepared by Lusha Xu for the Department of Economics, Texas Christian University, December 2026. Course number, room and meeting times will be set by the department. Demos run entirely in your browser and use simulated data unless stated otherwise.</div></footer>
+
+<script>
+// Loan case: two logistic models on simulated loans. Pure functions, no DOM.
+// Loan case as two small decision trees. Pure functions, no DOM.
+// A decision tree learned one rule at a time from past loans. Pure functions, no DOM.
+const GROW = (() => {
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const BOX = { x0: 560, x1: 820, y0: 0, y1: 60 };      // credit score, debt as % of income
+  // Default risk rises as the credit score falls and debt rises, with a curved boundary and plenty of luck.
+  let K = [0.045, 0.09, 0.0009];
+  const risk = (s, d) => 1 / (1 + Math.exp(-(-K[0] * (s - 680) + K[1] * (d - 30) + K[2] * (s - 680) * (d - 30))));
+  function loans(u, n) { return Array.from({ length: n }, () => { const s = 560 + 260 * u(), d = 60 * u(); return { s, d, y: u() < risk(s, d) ? 1 : 0 }; }); }
+  const gini = (k, n) => n ? n * (k / n) * (1 - k / n) : 0;
+  // Grow best-first: each step makes the single cut, anywhere in the tree, that most reduces mixing.
+  function grow(P, steps) {
+    let leaves = [{ id: 0, r: { ...BOX }, idx: P.map((_, i) => i) }]; const hist = []; let nid = 1;
+    const snap = () => leaves.map(L => { const k = L.idx.reduce((a, i) => a + P[i].y, 0); return { id: L.id, r: { ...L.r }, k, n: L.idx.length, dec: k * 2 > L.idx.length }; });
+    hist.push({ leaves: snap(), cut: null });
+    for (let t = 0; t < steps; t++) {
+      let best = null;
+      leaves.forEach((L, li) => {
+        const k = L.idx.reduce((a, i) => a + P[i].y, 0), base = gini(k, L.idx.length);
+        for (const f of ['s', 'd']) {
+          const o = L.idx.slice().sort((a, b) => P[a][f] - P[b][f]); let lk = 0;
+          for (let j = 1; j < o.length; j++) {
+            lk += P[o[j - 1]].y; if (P[o[j - 1]][f] === P[o[j]][f]) continue;
+            const gain = base - gini(lk, j) - gini(k - lk, o.length - j);
+            if (!best || gain > best.gain) best = { gain, li, f, t: (P[o[j - 1]][f] + P[o[j]][f]) / 2 };
+          }
+        }
+      });
+      if (!best || best.gain <= 1e-12) break;
+      const L = leaves[best.li], lo = { ...L.r }, hi = { ...L.r }, key = best.f === 's' ? 'x' : 'y';
+      lo[key + '1'] = best.t; hi[key + '0'] = best.t;
+      const a = nid++, b = nid++;
+      leaves.splice(best.li, 1, { id: a, r: lo, idx: L.idx.filter(i => P[i][best.f] <= best.t) }, { id: b, r: hi, idx: L.idx.filter(i => P[i][best.f] > best.t) });
+      hist.push({ leaves: snap(), cut: { f: best.f, t: best.t, p: L.id, a, b } });
+    }
+    return hist;
+  }
+  const inBox = (r, p) => p.s >= r.x0 && p.s <= r.x1 && p.d >= r.y0 && p.d <= r.y1;
+  const acc = (leaves, P) => P.reduce((a, p) => { const L = leaves.find(L => inBox(L.r, p)); return a + ((L.dec ? 1 : 0) === p.y ? 1 : 0); }, 0) / P.length;
+  function run(seed = 3, nTrain = 140, nTest = 4000, steps = 24) {
+    const u = rng(seed), train = loans(u, nTrain), test = loans(u, nTest), hist = grow(train, steps);
+    return { BOX, train, hist: hist.map(h => ({ ...h, past: acc(h.leaves, train), fresh: acc(h.leaves, test) })) };
+  }
+  return { run, setK: k => { K = k; } };
+})();
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+const col = v => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+const pal = () => ({ ink: col('--ink'), mut: col('--muted'), line: col('--line'), bg: col('--bg'), panel: col('--panel'), p1: col('--p1'), p2: col('--p2'), p3: col('--p3'), p4: col('--p4'), acc: col('--acc') });
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const pd = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+const redraws = [];
+const watch = (el, f) => { const g = () => { if (el.clientWidth > 0) f(); }; const ro = new ResizeObserver(g); ro.observe(el); redraws.push(g); };
+const themeObs = new MutationObserver(() => redraws.forEach(f => f()));
+themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => redraws.forEach(f => f()));
+const segInit = (id, cb) => { const g = $(id); g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.dataset.v); }); };
+
+// ---------- course data ----------
+const PARTS = [
+ { n: 1, nm: 'Predict', ask: 'Will this borrower repay the loan?', plain: 'Predictions that hold up on new data.', demo: 'demo-loan', q: 'Does it predict out of sample?', w: 'Weeks 1–5', d: 'Validation, regularization, trees and ensembles, neural networks. Why training error misleads, and how to measure honest out-of-sample performance.' },
+ { n: 2, nm: 'Cause', ask: 'Did the 401(k) program actually raise savings?', plain: 'Cause and effect, without fooling ourselves.', wk: 7, q: 'Does it answer a causal question?', w: 'Weeks 6–9', d: 'Prediction policy problems, double/debiased machine learning, heterogeneous treatment effects, and what goes wrong when predictions drive decisions.' },
+ { n: 3, nm: 'Measure', ask: 'How confident are businesses right now?', plain: 'Turning company reports into numbers with AI, and checking its work.', demo: 'demo-ai', q: 'Does it measure what we cannot observe directly?', w: 'Weeks 10–12', d: 'Text as data, embeddings and transformers, and large language models as measurement instruments that must be validated like any survey.' },
+ { n: 4, nm: 'Real time', ask: 'How is the economy doing this quarter?', plain: 'Reading the economy weeks before official GDP.', wk: 14, q: 'Does it hold up in real time?', w: 'Weeks 13–15', d: 'Forecasting with many predictors, nowcasting with data vintages and text indicators, and deploying models responsibly.' }
+];
+const R = {
+ athey19: ['Athey, S. and G. W. Imbens (2019)', 'Machine learning methods that economists should know about.', 'Annual Review of Economics, 11, 685–725.'],
+ atheyw19: ['Athey, S. and S. Wager (2019)', 'Estimating treatment effects with causal forests: An application.', 'Observational Studies, 5, 37–51.'],
+ bbd16: ['Baker, S. R., N. Bloom and S. J. Davis (2016)', 'Measuring economic policy uncertainty.', 'Quarterly Journal of Economics, 131(4), 1593–1636.'],
+ bch14: ['Belloni, A., V. Chernozhukov and C. Hansen (2014)', 'High-dimensional methods and inference on structural and treatment effects.', 'Journal of Economic Perspectives, 28(2), 29–50.'],
+ breiman01: ['Breiman, L. (2001)', 'Statistical modeling: The two cultures.', 'Statistical Science, 16(3), 199–231.'],
+ cml24: ['Chernozhukov, V., C. Hansen, N. Kallus, M. Spindler and V. Syrgkanis (2024)', 'Applied Causal Inference Powered by ML and AI.', 'Online textbook, causalml-book.org.'],
+ dml18: ['Chernozhukov, V., D. Chetverikov, M. Demirer, E. Duflo, C. Hansen, W. Newey and J. Robins (2018)', 'Double/debiased machine learning for treatment and structural parameters.', 'Econometrics Journal, 21(1), C1–C68.'],
+ dell25: ['Dell, M. (2025)', 'Deep learning for economists.', 'Journal of Economic Literature, 63(1).'],
+ gkt19: ['Gentzkow, M., B. Kelly and M. Taddy (2019)', 'Text as data.', 'Journal of Economic Literature, 57(3), 535–574.'],
+ grs08: ['Giannone, D., L. Reichlin and D. Small (2008)', 'Nowcasting: The real-time informational content of macroeconomic data.', 'Journal of Monetary Economics, 55(4), 665–676.'],
+ gl23: ['Glasserman, P. and C. Lin (2023)', 'Assessing look-ahead bias in stock return predictions generated by GPT sentiment analysis.', 'Working paper, arXiv.'],
+ gc22: ['Goulet Coulombe, P., M. Leroux, D. Stevanovic and S. Surprenant (2022)', 'How is machine learning useful for macroeconomic forecasting?', 'Journal of Applied Econometrics, 37(5), 920–964.'],
+ gkx20: ['Gu, S., B. Kelly and D. Xiu (2020)', 'Empirical asset pricing via machine learning.', 'Review of Financial Studies, 33(5), 2223–2273.'],
+ hmp18: ['Hansen, S., M. McMahon and A. Prat (2018)', 'Transparency and deliberation within the FOMC: A computational linguistics approach.', 'Quarterly Journal of Economics, 133(2), 801–870.'],
+ hwy23: ['Huang, A. H., H. Wang and Y. Yang (2023)', 'FinBERT: A large language model for extracting information from financial text.', 'Contemporary Accounting Research, 40(2), 806–841.'],
+ islp: ['James, G., D. Witten, T. Hastie, R. Tibshirani and J. Taylor (2023)', 'An Introduction to Statistical Learning with Applications in Python.', 'Springer; free at statlearning.com.'],
+ jm: ['Jurafsky, D. and J. H. Martin', 'Speech and Language Processing, 3rd edition draft.', 'Free online.'],
+ klm18: ['Kleinberg, J., H. Lakkaraju, J. Leskovec, J. Ludwig and S. Mullainathan (2018)', 'Human decisions and machine predictions.', 'Quarterly Journal of Economics, 133(1), 237–293.'],
+ klmo15: ['Kleinberg, J., J. Ludwig, S. Mullainathan and Z. Obermeyer (2015)', 'Prediction policy problems.', 'American Economic Review, 105(5), 491–495.'],
+ kor23: ['Korinek, A. (2023)', 'Generative AI for economic research: Use cases and implications for economists.', 'Journal of Economic Literature, 61(4), 1281–1317.'],
+ lm11: ['Loughran, T. and B. McDonald (2011)', 'When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks.', 'Journal of Finance, 66(1), 35–65.'],
+ mn16: ['McCracken, M. W. and S. Ng (2016)', 'FRED-MD: A monthly database for macroeconomic research.', 'Journal of Business & Economic Statistics, 34(4), 574–589.'],
+ mvvz21: ['Medeiros, M. C., G. F. R. Vasconcelos, Á. Veiga and E. Zilberman (2021)', 'Forecasting inflation in a data-rich environment: The benefits of machine learning methods.', 'Journal of Business & Economic Statistics, 39(1), 98–119.'],
+ mit19: ['Mitchell, M., S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson, E. Spitzer, I. D. Raji and T. Gebru (2019)', 'Model cards for model reporting.', 'Proceedings of the Conference on Fairness, Accountability, and Transparency, 220–229.'],
+ ms17: ['Mullainathan, S. and J. Spiess (2017)', 'Machine learning: An applied econometric approach.', 'Journal of Economic Perspectives, 31(2), 87–106.'],
+ obe19: ['Obermeyer, Z., B. Powers, C. Vogeli and S. Mullainathan (2019)', 'Dissecting racial bias in an algorithm used to manage the health of populations.', 'Science, 366(6464), 447–453.'],
+ sw02: ['Stock, J. H. and M. W. Watson (2002)', 'Macroeconomic forecasting using diffusion indexes.', 'Journal of Business & Economic Statistics, 20(2), 147–162.'],
+ var14: ['Varian, H. R. (2014)', 'Big data: New tricks for econometrics.', 'Journal of Economic Perspectives, 28(2), 3–28.'],
+ vas17: ['Vaswani, A., N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser and I. Polosukhin (2017)', 'Attention is all you need.', 'Advances in Neural Information Processing Systems, 30.'],
+ wa18: ['Wager, S. and S. Athey (2018)', 'Estimation and inference of heterogeneous treatment effects using random forests.', 'Journal of the American Statistical Association, 113(523), 1228–1242.'],
+ xu26: ['Xu, L. (2026)', 'From financial reports to macroeconomic forecasts: An LLM-based approach.', 'Job market paper, University of California, Riverside.']
+};
+const SHORT = { athey19: 'Athey & Imbens (2019)', atheyw19: 'Athey & Wager (2019)', bbd16: 'Baker, Bloom & Davis (2016)', bch14: 'Belloni, Chernozhukov & Hansen (2014)', breiman01: 'Breiman (2001)', cml24: 'CausalML book, DML chapters', dml18: 'Chernozhukov et al. (2018)', dell25: 'Dell (2025)', gkt19: 'Gentzkow, Kelly & Taddy (2019)', grs08: 'Giannone, Reichlin & Small (2008)', gl23: 'Glasserman & Lin (2023)', gc22: 'Goulet Coulombe et al. (2022)', gkx20: 'Gu, Kelly & Xiu (2020)', hmp18: 'Hansen, McMahon & Prat (2018)', hwy23: 'Huang, Wang & Yang (2023)', islp: 'ISLP', jm: 'Jurafsky & Martin', klm18: 'Kleinberg et al. (2018)', klmo15: 'Kleinberg et al. (2015)', kor23: 'Korinek (2023)', lm11: 'Loughran & McDonald (2011)', mn16: 'McCracken & Ng (2016)', mvvz21: 'Medeiros et al. (2021)', mit19: 'Mitchell et al. (2019)', ms17: 'Mullainathan & Spiess (2017)', obe19: 'Obermeyer et al. (2019)', sw02: 'Stock & Watson (2002)', var14: 'Varian (2014)', vas17: 'Vaswani et al. (2017)', wa18: 'Wager & Athey (2018)', xu26: 'Xu (2026), job market paper' };
+const short = k => SHORT[k] || k;
+const W = [
+ { n: 1, p: 1, s: 'Two cultures', t: 'Prediction is not estimation', q: 'What changes when the goal is a good prediction rather than an unbiased coefficient?', x: 'Loss functions, the honest holdout, and a reproducible Python workflow with Jupyter and Git.', r: ['breiman01', 'ms17'], l: 'Python and pandas warm-up with an R-to-Python guide; a two-question survey in the notebook so pacing can adjust from the first week.' },
+ { n: 2, p: 1, s: 'Validation', t: 'Why training error misleads', q: 'How do we know how a model will do on data it has never seen?', x: 'Bias and variance, k-fold cross-validation, data leakage.', r: ['islp'], rn: 'ISLP ch. 2, 5', l: 'Write k-fold cross-validation from scratch, then match it with scikit-learn.', demo: 'demo-loan' },
+ { n: 3, p: 1, s: 'Lasso', t: 'Many predictors, few observations', q: 'How do we predict well when predictors outnumber what the data can support?', x: 'Ridge, lasso and elastic net; choosing λ; why selected variables are not structural.', r: ['islp', 'bch14', 'mn16'], rn: 'ISLP ch. 6', l: 'Lasso and elastic net on FRED-MD, 120+ monthly macro series.' },
+ { n: 4, p: 1, s: 'Trees', t: 'Trees, forests and boosting', q: 'When do nonlinear models beat regression, and at what cost to interpretation?', x: 'CART, bagging, random forests, gradient boosting, and the limits of variable importance.', r: ['islp', 'var14'], rn: 'ISLP ch. 8', l: 'Forests against boosting on loan-level credit data.' },
+ { n: 5, p: 1, s: 'Neural nets', t: 'Neural networks and deep learning', q: 'What does a neural network add over a well-tuned forest on economic data?', x: 'From logistic regression to deep networks, backpropagation, regularization, and when deep learning does not help with tabular data.', r: ['islp', 'dell25', 'gkx20'], rn: 'ISLP ch. 10', l: 'Build a small network in PyTorch and compare it with boosting.', due: 'Problem set 1' },
+ { n: 6, p: 2, s: 'Policy vs cause', t: 'Prediction policy problems and causal questions', q: 'When is a prediction the decision-relevant object, and when do we need a causal effect?', x: 'Why ML coefficients are not causal, confounding, and regularization bias.', r: ['klmo15', 'athey19'], l: 'Simulate the bias from lasso-selected controls.', due: 'Project idea, one page · meet with me to discuss it' },
+ { n: 7, p: 2, s: 'DML', t: 'Double/debiased machine learning', q: 'How can flexible learners control for confounders without biasing the effect?', x: 'Neyman orthogonality, cross-fitting, the partially linear model, valid confidence intervals.', r: ['dml18', 'cml24'], l: 'Re-estimate the effect of 401(k) eligibility on savings with DoubleML.' },
+ { n: 8, p: 2, s: 'Het. effects', t: 'Heterogeneous treatment effects', q: 'Who benefits most, and how should a policy be targeted?', x: 'Conditional average treatment effects, causal trees and forests, honest estimation, policy targeting.', r: ['wa18', 'atheyw19'], l: 'Causal forests with EconML.', due: 'Replication assigned' },
+ { n: 9, p: 2, s: 'Fairness', t: 'When predictions make decisions', q: 'What can go wrong when an algorithm decides who gets credit, care or bail?', x: 'Selective labels, fairness definitions and their trade-offs, documenting models.', r: ['klm18', 'obe19'], l: 'Audit a prediction model for unequal error rates across groups.', due: 'Problem set 2 · Full project proposal' },
+ { n: 10, p: 3, s: 'Text', t: 'Text as data', q: 'How do we turn words into numbers an economist can use?', x: 'Tokenization, document-term matrices, dictionaries, topic models, text-based indices.', r: ['gkt19', 'lm11', 'bbd16', 'hmp18'], l: 'Build an uncertainty index from FOMC statements.', demo: 'demo-ai' },
+ { n: 11, p: 3, s: 'Transformers', t: 'Embeddings and transformers', q: 'What does a transformer understand about a sentence that word counts miss?', x: 'Word and sentence embeddings, attention, pretrained models, fine-tuning versus prompting.', r: ['jm', 'vas17', 'hwy23'], rn: 'Jurafsky & Martin, chapters on transformers and large language models', l: 'Classify sentences from 10-K filings with an open-weight model.', due: 'Replication and extension' },
+ { n: 12, p: 3, s: 'LLMs', t: 'Large language models as measurement instruments', q: 'When can an LLM measure something we cannot observe directly, and how would we know?', x: 'Structured extraction and schemas, stated versus inferred content, validation against human labels, look-ahead bias, cost and reproducibility.', r: ['kor23', 'xu26', 'gl23'], l: 'Extract measures from EDGAR filings and validate them against a hand-labeled sample.', due: 'Problem set 3', demo: 'demo-ai' },
+ { n: 13, p: 4, s: 'Forecasting', t: 'Forecasting with many predictors', q: 'Does machine learning beat simple benchmarks out of sample, and how would we test it?', x: 'Factor models, ML forecasts, pseudo out-of-sample evaluation, Diebold–Mariano tests.', r: ['sw02', 'mvvz21', 'gc22'], l: 'A forecasting horse race on FRED-MD.' },
+ { n: 14, p: 4, s: 'Nowcasting', t: 'Nowcasting in real time', q: 'What do we know about this quarter before the official number is published?', x: 'Ragged edges, data vintages, mixed frequencies, bridge equations, text-based indicators.', r: ['grs08', 'xu26'], l: 'A real-time GDP nowcast using ALFRED vintages.' },
+ { n: 15, p: 4, s: 'Deployment', t: 'Deploying models responsibly', q: 'What must a model come with before anyone should act on it?', x: 'Model cards, communicating uncertainty to decision makers, and what AI changes about economic work.', r: ['mit19', 'kor23'], l: 'Project workshop and practice audits of each other\'s models.', due: 'Problem set 4' },
+ { n: 16, p: 0, s: 'Audit & defense', t: 'Final evaluative exercise: model audit and defense', q: 'Can you find the weak point in someone else\'s model and defend your own?', x: 'Held in the scheduled final-exam period.', r: [], l: '', due: 'Final project report and code' }
+];
+const OUT = ['Choose and justify a machine-learning method for an economic question, distinguishing prediction, causal and measurement goals.', 'Implement models reproducibly in Python and evaluate them out of sample with appropriate validation.', 'Estimate causal and heterogeneous effects with machine-learning nuisance functions, and explain why orthogonalization and cross-fitting give valid inference.', 'Turn text into economic measures with embeddings and language models, and validate those measures while guarding against look-ahead bias.', 'Build real-time forecasts and nowcasts and compare them against transparent benchmarks.', 'Communicate results, uncertainty and limitations to economists and decision makers, and audit other people\'s models.'];
+const AS = [
+ { k: 'Labs', w: 15, c: '--p1', d: 'Weekly Python notebooks, started in class. Two lowest dropped.', o: [0, 2, 2, 2, 2, 0] },
+ { k: 'Concept checks', w: 10, c: '--p4', d: 'Predict what a model will do before we run it. No AI.', o: [2, 1, 1, 1, 1, 0] },
+ { k: 'Problem sets', w: 25, c: '--p2', d: 'Your own answer, then AI, then a one-page memo on what changed.', o: [2, 2, 2, 2, 2, 2] },
+ { k: 'Replication', w: 15, c: '--p3', d: 'Reproduce a published result, change one thing, explain what moved.', o: [1, 2, 1, 1, 1, 2] },
+ { k: 'Final project', w: 25, c: '--hero', d: 'An original question in three steps: a one-page idea we discuss together (week 6), a full proposal (week 9), and a final report with code (finals).', o: [2, 2, 1, 1, 1, 2] },
+ { k: 'Audit & defense', w: 10, c: '--acc', d: 'Audit another team\'s model; defend your own.', o: [2, 0, 0, 0, 0, 2] }
+];
+const SCALE = [['A', '94–100'], ['A−', '90–93.99'], ['B+', '87–89.99'], ['B', '84–86.99'], ['B−', '80–83.99'], ['C+', '77–79.99'], ['C', '74–76.99'], ['C−', '70–73.99'], ['D+', '67–69.99'], ['D', '64–66.99'], ['D−', '60–63.99'], ['F', '0–59.99']];
+
+// ---------- static sections ----------
+$('#outl').innerHTML = OUT.map(o => `<li>${o}</li>`).join('');
+$('#align').innerHTML = `<thead><tr><th>Outcome</th>${AS.map(a => `<th class="m">${a.k}</th>`).join('')}</tr></thead><tbody>${OUT.map((o, i) => `<tr><td>${i + 1}. ${o.split(',')[0].replace(/ with .*/, '')}</td>${AS.map(a => `<td class="m">${a.o[i] === 2 ? '<span class="f" aria-label="designed around">●</span>' : a.o[i] === 1 ? '<span class="h" aria-label="depends on topic">○</span>' : ''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#alist').innerHTML = AS.map(a => `<div><h3>${a.k}<span>${a.w}%</span></h3><p>${a.d}</p></div>`).join('');
+$('#scale').innerHTML = SCALE.map(s => `<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+const refKeys = Object.keys(R).sort((a, b) => R[a][0].localeCompare(R[b][0]));
+$('#refs').innerHTML = refKeys.map(k => `<li id="ref-${k}">${esc(R[k][0])}. ${k === 'islp' || k === 'jm' || k === 'cml24' ? '<i>' + esc(R[k][1]) + '</i>' : esc(R[k][1])} ${esc(R[k][2])}</li>`).join('');
+const partName = p => p ? PARTS[p - 1].nm : 'Finals';
+$('#sched').innerHTML = W.map(w => `<div class="wkr" id="week-${w.n}" data-p="${w.p}"><div class="n"><span class="dot c${w.p || 1}" style="${w.p ? '' : 'background:var(--acc)'}"></span>${w.n < 16 ? 'Week ' + w.n : 'Finals'}</div>
+ <div><h3>${w.t}</h3><p class="q">${w.q}</p><p style="margin:0">${w.x}</p>${w.demo ? `<a class="dlink" href="#${w.demo}"><span class="dot c${w.p}"></span>See the case</a>` : ''}</div>
+ <div class="rd">${w.r.length ? `<p><b>Read</b> ${[w.rn, ...w.r.filter(k => !(w.rn && (k === 'islp' || k === 'jm'))).map(k => `<a href="#ref-${k}">${esc(short(k))}</a>`)].filter(Boolean).join('; ')}</p>` : ''}${w.l ? `<p><b>Lab</b> ${w.l}</p>` : ''}</div>
+ <div class="due">${w.due ? `<b>Due</b> ${w.due}` : ''}</div></div>`).join('');
+$('#filt').innerHTML = `<button data-v="0" aria-pressed="true">All weeks</button>` + PARTS.map(p => `<button data-v="${p.n}">${p.nm}</button>`).join('');
+segInit('#filt', v => $$('.wkr').forEach(r => { r.hidden = v !== '0' && r.dataset.p !== v && r.dataset.p !== '0'; }));
+const flashWeek = n => { const fs = $('#full-schedule'); if (fs) fs.open = true; const el = $('#week-' + n); if (!el) return; $$('.wkr').forEach(r => r.hidden = false); $$('#filt button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0)); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+
+// ---------- section link highlight ----------
+{
+ const links = $$('nav.toc a'), secs = links.map(a => $(a.getAttribute('href')));
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+ secs.forEach(s => s && io.observe(s));
+}
+
+// ---------- route map ----------
+{
+ const svg = $('#map'), box = $('#mapbox'), H = ['#b9a8ff', '#ff95bd', '#ffbe76', '#7fd0ff'], hc = p => p ? H[p - 1] : '#ffffff';
+ const draw = () => {
+  const Wd = box.clientWidth, vert = Wd < 640, n = W.length; let s = '';
+  if (!vert) {
+   const lab = Wd > 760, Hh = lab ? 190 : 124, y = 92, x0 = 26, x1 = Wd - 26, X = i => x0 + (x1 - x0) * i / (n - 1);
+   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hh}`); svg.style.height = Hh + 'px';
+   for (let i = 0; i < n - 1; i++) { const a = X(i), b = X(i + 1), m = (a + b) / 2; s += `<line x1="${a}" y1="${y}" x2="${m}" y2="${y}" stroke="${hc(W[i].p)}" stroke-width="7" stroke-linecap="round"/><line x1="${m}" y1="${y}" x2="${b}" y2="${y}" stroke="${hc(W[i + 1].p)}" stroke-width="7" stroke-linecap="round"/>`; }
+   PARTS.forEach(p => { const ws = W.filter(w => w.p === p.n), a = X(ws[0].n - 1), b = X(ws[ws.length - 1].n - 1); s += `<text x="${(a + b) / 2}" y="${y - 44}" text-anchor="middle" fill="${H[p.n - 1]}" font-family="Fraunces,serif" font-size="${Wd < 900 ? 15 : 18}" font-weight="600">${p.nm}</text><line x1="${a - 8}" y1="${y - 34}" x2="${b + 8}" y2="${y - 34}" stroke="${H[p.n - 1]}" stroke-opacity=".45" stroke-width="1.5"/>`; });
+   W.forEach((w, i) => { const x = X(i), dm = !!w.demo, c = hc(w.p), ly = i % 2 ? y + 52 : y + 34;
+    s += `<g class="st" tabindex="0" role="link" data-n="${w.n}" aria-label="${w.n < 16 ? 'Week ' + w.n : 'Finals'}: ${esc(w.t)}"><title>${w.n < 16 ? 'Week ' + w.n : 'Finals'}: ${esc(w.t)}</title><circle class="ring" cx="${x}" cy="${y}" r="13" fill="${dm ? c : '#3a1669'}" stroke="${c}" stroke-width="3.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="600" font-family="IBM Plex Sans,sans-serif" fill="${dm ? '#2a1050' : '#fff'}">${w.n < 16 ? w.n : 'F'}</text>${lab ? `<line x1="${x}" y1="${y + 15}" x2="${x}" y2="${ly - 12}" stroke="#cbbde6" stroke-opacity=".35"/><text x="${x}" y="${ly}" text-anchor="middle" font-size="12" fill="#e6dcf7" font-family="IBM Plex Sans,sans-serif">${esc(w.s)}</text>` : ''}</g>`; });
+  } else {
+   const step = 38, Hh = n * step + 16, x = 22, Y = i => 20 + i * step;
+   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hh}`); svg.style.height = Hh + 'px';
+   for (let i = 0; i < n - 1; i++) s += `<line x1="${x}" y1="${Y(i)}" x2="${x}" y2="${Y(i + 1)}" stroke="${hc(W[i + 1].p)}" stroke-width="6"/>`;
+   W.forEach((w, i) => { const dm = !!w.demo, c = hc(w.p), first = w.p && W.findIndex(v => v.p === w.p) === i;
+    s += `<g class="st" tabindex="0" role="link" data-n="${w.n}" aria-label="${w.n < 16 ? 'Week ' + w.n : 'Finals'}: ${esc(w.t)}"><circle class="ring" cx="${x}" cy="${Y(i)}" r="12" fill="${dm ? c : '#3a1669'}" stroke="${c}" stroke-width="3"/><text x="${x}" y="${Y(i) + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="${dm ? '#2a1050' : '#fff'}" font-family="IBM Plex Sans,sans-serif">${w.n < 16 ? w.n : 'F'}</text><text x="${x + 24}" y="${Y(i) + 5}" font-size="14" fill="#efe8fb" font-family="IBM Plex Sans,sans-serif">${esc(w.s)}</text>${first ? `<text x="${Wd - 4}" y="${Y(i) + 5}" text-anchor="end" font-size="14" font-weight="600" fill="${c}" font-family="Fraunces,serif">${PARTS[w.p - 1].nm}</text>` : ''}</g>`; });
+  }
+  svg.innerHTML = s;
+ };
+ const go = e => { const g = e.target.closest('.st'); if (g) flashWeek(+g.dataset.n); };
+ svg.addEventListener('click', go); svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+ const ro = new ResizeObserver(draw); ro.observe(box);
+}
+
+// ---------- Visual 1: a tree learning rules from past loans  ----------
+{
+ GROW.setK([0.0225, 0.045, 0.00045]);
+ const G = GROW.run(20, 140, 4000, 40), H = G.hist, N = H.length - 1;
+ const best = H.reduce((a, h, i) => h.fresh > H[a].fresh ? i : a, 0);
+ const F = 'font-family="IBM Plex Sans,sans-serif"';
+ // The same rules drawn as a tree: questions at the forks, approve/decline at the ends.
+ const treeSvg = (S, k) => {
+  const c = pal(), Wd = S.clientWidth, Hh = S.clientHeight; if (!Wd) return;
+  const ch = {}, q = {}; H.slice(1, k + 1).forEach(h => { ch[h.cut.p] = [h.cut.a, h.cut.b]; q[h.cut.p] = h.cut; });
+  const leaf = {}; H[k].leaves.forEach(L => leaf[L.id] = L);
+  const pos = {}; let slot = 0, D = 0;
+  const lay = (id, d) => { D = Math.max(D, d); if (!ch[id]) { pos[id] = { s: slot++, d }; return; } ch[id].forEach(z => lay(z, d + 1)); pos[id] = { s: (pos[ch[id][0]].s + pos[ch[id][1]].s) / 2, d }; };
+  lay(0, 0);
+  const nl = k + 1, words = Wd / nl >= 82, m = words ? 40 : 10, top = words ? 20 : 12, bot = words ? 22 : 12;
+  const dy = Math.min(words ? 100 : 60, (Hh - top - bot) / Math.max(1, D));
+  const x = id => m + (pos[id].s + 0.5) * (Wd - 2 * m) / nl, y = id => top + pos[id].d * dy;
+  const ask = cut => cut.f === 's' ? `Score < ${Math.round(cut.t)}?` : `Debt < ${Math.round(cut.t)}%?`;
+  const newest = H[k].cut ? H[k].cut.p : null;
+  let e = '', n = '';
+  Object.keys(ch).forEach(p => ch[p].forEach((z, i) => {
+   const hot = +p === newest;
+   e += `<line x1="${x(p)}" y1="${y(p)}" x2="${x(z)}" y2="${y(z)}" stroke="${hot ? c.ink : c.mut}" stroke-width="${hot ? 2.6 : 1.4}"/>`;
+   if (words) e += `<text x="${(x(p) + x(z)) / 2 + (i ? 6 : -6)}" y="${(y(p) + y(z)) / 2 + 4}" text-anchor="${i ? 'start' : 'end'}" font-size="12" fill="${c.mut}" stroke="${c.panel}" stroke-width="4" paint-order="stroke" ${F}>${i ? 'no' : 'yes'}</text>`;
+  }));
+  Object.keys(pos).forEach(id => {
+   const X = x(id), Y = y(id), L = leaf[id];
+   if (words) {
+    const txt = L ? (k === 0 ? 'Approve everyone' : L.dec ? 'Decline' : 'Approve') : ask(q[id]), w = txt.length * 7.4 + 16, hot = +id === newest;
+    n += L ? `<rect x="${X - w / 2}" y="${Y - 13}" width="${w}" height="26" rx="13" fill="${L.dec ? c.acc : c.p1}" fill-opacity="${L.dec ? 0.9 : 0.18}"/><text x="${X}" y="${Y + 4.5}" text-anchor="middle" font-size="13" font-weight="600" fill="${L.dec ? '#fff' : c.ink}" ${F}>${txt}</text>`
+     : `<rect x="${X - w / 2}" y="${Y - 14}" width="${w}" height="28" rx="7" fill="${c.bg}" stroke="${hot ? c.ink : c.mut}" stroke-width="${hot ? 2.4 : 1.2}"/><text x="${X}" y="${Y + 4.5}" text-anchor="middle" font-size="13" fill="${c.ink}" ${F}>${txt}</text>`;
+   } else {
+    const hot = +id === newest;
+    n += L ? `<rect x="${X - 4.5}" y="${Y - 4.5}" width="9" height="9" rx="2" fill="${L.dec ? c.acc : c.p1}" fill-opacity="${L.dec ? 1 : 0.5}"/>`
+     : `<circle cx="${X}" cy="${Y}" r="${hot ? 5 : 3.6}" fill="${hot ? c.ink : c.mut}"/>`;
+   }
+  });
+  S.innerHTML = e + n;
+ };
+ const curveSvg = (C, k) => {
+  const c = pal(), Wd = C.clientWidth, Hh = C.clientHeight; if (!Wd) return;
+  const l = 42, r = 8, t = 8, b = 38, X = lin(0, N, l, Wd - r), Y = lin(0.45, 1, Hh - b, t);
+  let s = '';
+  [0.5, 0.75, 1].forEach(v => s += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c.line}"/><text x="${l - 5}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="${c.mut}" ${F}>${v * 100}%</text>`);
+  [0, 10, 20, 30].forEach(v => v <= N && (s += `<text x="${X(v)}" y="${Hh - 22}" text-anchor="middle" font-size="12" fill="${c.mut}" ${F}>${v}</text>`));
+  [['past', c.ink], ['fresh', c.acc]].forEach(([key, cc]) => { s += `<path d="${pd(H.map((h, i) => [X(i), Y(h[key])]))}" fill="none" stroke="${cc}" stroke-width="2.4"/><circle cx="${X(k)}" cy="${Y(H[k][key])}" r="5" fill="${cc}"/>`; });
+  s += `<line x1="${X(k)}" x2="${X(k)}" y1="${t}" y2="${Hh - b}" stroke="${c.mut}" stroke-dasharray="3 4"/><text x="${(l + Wd - r) / 2}" y="${Hh - 4}" text-anchor="middle" font-size="12.5" fill="${c.ink}" ${F}>Rules learned →</text>`;
+  C.innerHTML = s;
+ };
+ // One demo per candidate: px is its id prefix; parts says which pictures it has.
+ const demo = (px, parts) => {
+  let k = 0;
+  const sl = $(`#${px}k`), get = id => document.getElementById(px + id);
+  sl.max = N;
+  const draw = () => {
+   if (parts.tree) treeSvg(get('tree'), k);
+   if (parts.curve) curveSvg(get('curve'), k);
+  };
+  const text = () => {
+   const h = H[k], pct = v => Math.round(v * 100) + '%';
+   get('kv').textContent = k; get('past').textContent = pct(h.past); get('fresh').textContent = pct(h.fresh);
+   get('read').innerHTML = k === 0 ? `No rules yet, so everyone is approved. That is correct only for people who repay: ${pct(h.past)} of past borrowers, ${pct(h.fresh)} of new applicants. <b>Drag the slider to let the computer learn.</b>`
+    : k <= best ? 'Each rule is the one question that best separates past defaulters from good borrowers. Both numbers rise.'
+    : k < 16 ? 'More rules still help on past loans, but no longer on new applicants.'
+    : `The tree is now memorizing individual borrowers: <b>${pct(h.past)}</b> correct on past loans, only <b>${pct(h.fresh)}</b> on new applicants.`;
+  };
+  sl.addEventListener('input', () => { k = +sl.value; draw(); text(); });
+  ['plot', 'tree', 'curve'].forEach(id => { const el = get(id); if (el) watch(el, draw); });
+  text();
+ };
+ demo('gb', { tree: 1, curve: 1 });
+}
+
+// ---------- Visual 2: counting words or asking an AI ----------
+{
+ const Q = 24, NR = 1000, FONT = 'font-family="IBM Plex Sans,sans-serif"';
+ let seed = 20261213; const u = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+ const bump = (t, m, w) => Math.exp(-0.5 * ((t - m) / w) ** 2);
+ // What people reading the reports say: share with good news, with a downturn in years 3 to 4.
+ const mood = Array.from({ length: Q }, (_, t) => 0.72 - 0.46 * bump(t, 12.5, 2.7) + 0.04 * Math.sin(t * 0.8));
+ const sample = p => { let g = 0; for (let i = 0; i < NR; i++) g += u() < p; return g / NR; };
+ const pct = v => Math.round(v * 100) + '%';
+ // One line chart: years along the bottom, shares up the side, optional shaded spans.
+ const chart = (S, lines, o = {}) => {
+  const c = pal(), Wd = S.clientWidth, Hh = S.clientHeight; if (!Wd) return;
+  const l = 42, r = 10, t = 12, b = 28, X = lin(0, Q - 1, l, Wd - r), Y = lin(0, 1, Hh - b, t);
+  let s = '';
+  (o.spans || []).forEach(([a, z, lab, op]) => s += `<rect x="${X(a)}" y="${t}" width="${Math.max(0, X(z) - X(a))}" height="${Hh - t - b}" fill="${c.mut}" fill-opacity="${op || .12}"/>` + (lab ? `<text x="${(X(a) + X(z)) / 2}" y="${t + 15}" text-anchor="middle" font-size="13" fill="${c.mut}" ${FONT}>${lab}</text>` : ''));
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => s += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c.line}"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="${c.mut}" ${FONT}>${v * 100}%</text>`);
+  for (let y = 0; y < 6; y++) s += `<text x="${X(y * 4 + 1.5)}" y="${Hh - 8}" text-anchor="middle" font-size="13" fill="${c.mut}" ${FONT}>${Wd < 420 ? y + 1 : 'Year ' + (y + 1)}</text>`;
+  lines.forEach(L => { const pts = L.v.map((v, i) => [X(i), Y(v)]).slice(0, L.upto == null ? Q : L.upto + 1); if (pts.length) s += `<path d="${pd(pts)}" fill="none" stroke="${c[L.c]}" stroke-width="${L.w || 3.2}" ${L.dash ? 'stroke-dasharray="6 5"' : ''} stroke-linejoin="round"/>`; if (L.dot && pts.length) { const p = pts[pts.length - 1]; s += `<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${c[L.c]}"/>`; } });
+  (o.marks || []).forEach(([x, lab]) => s += `<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${Hh - b}" stroke="${c.ink}" stroke-width="1.4" stroke-dasharray="2 3"/><text x="${X(x) + 6}" y="${t + 15}" font-size="13" fill="${c.ink}" ${FONT}>${lab}</text>`);
+  S.innerHTML = s;
+ };
+
+ {
+  // Simulated. Error rates follow published comparisons on hand-labeled sentences: a word list gets about 62% right, an AI model about 88%.
+  const run = err => { let agree = 0; const v = mood.map(p => { let g = 0; for (let i = 0; i < NR; i++) { const h = u() < p, m = u() < err ? !h : h; g += m; agree += m === h; } return g / NR; }); return { v, agree: agree / (Q * NR) }; };
+  const R = { words: run(0.38), ai: run(0.12) };
+  let m = 'words';
+  // [sentence, what word counting finds, what people say (1 good, 0 bad), word count's call (1, 0, or null for no listed words)]
+  const EX = [
+   ['Sales were <u>strong</u> across all regions.', 'finds “strong”', 1, 1],
+   ['Despite <u>strong</u> demand, profits <u>declined</u>.', 'one good word, one bad', 0, null],
+   ['A <u>strong</u> dollar means fewer export orders.', 'finds “strong”', 0, 1],
+   ['Our competitor’s <u>losses</u> sent new customers our way.', 'finds “losses”', 1, 0],
+   ['Customers are placing smaller orders than last year.', 'no listed words', 0, null]];
+  const S = $('#xachart');
+  const list = () => $('#xaex').innerHTML = EX.map(([tx, w, ppl, wc]) => { const g = m === 'ai' ? ppl : wc, ok = g === ppl;
+   const call = g === null ? 'can’t tell' : g ? 'good news' : 'bad news', cls = g === null ? 'nt' : g ? 'gd' : 'bd';
+   return `<li><span>“${m === 'words' ? tx : tx.replace(/<\/?u>/g, '')}”</span><b class="${cls}">${m === 'words' ? w + ' → ' : 'AI: '}${call} ${ok ? '<em class="right">✓</em>' : '<em class="wrong">✗ wrong</em>'}</b></li>`; }).join('');
+  const draw = () => chart(S, [{ v: mood, c: 'ink', w: 2.2, dash: 1 }, { v: R[m].v, c: m === 'ai' ? 'p3' : 'acc' }], { spans: [[9.5, 15.5, 'downturn']] });
+  const text = () => {
+   $('#xaagree').textContent = pct(R[m].agree); $('#xaagree').className = m;
+   $('#xaleg').style.setProperty('--c', m === 'ai' ? 'var(--p3)' : 'var(--acc)'); $('#xaline').textContent = m === 'ai' ? "AI's measure" : 'Word-count measure';
+   $('#xaread').innerHTML = m === 'words'
+    ? 'Word counting gets easy sentences right, but goes wrong whenever context matters: “despite”, a strong dollar, a rival’s losses, or bad news in plain words. Overall it gets about 4 in 10 sentences wrong. <b>Over 1,000 reports the errors partly cancel, so its line still moves, but it understates how bad the downturn was.</b>'
+    : 'The AI reads the whole sentence, the way a person would, and agrees with people on about 9 in 10. <b>Its line comes much closer to the true size of the downturn.</b>';
+  };
+  segInit('#xamode', v => { m = v; list(); draw(); text(); });
+  watch(S, draw); list(); text();
+ }
+}
+
+// ---------- in-page links ----------
+{
+ const sm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+ document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href');
+  if (h.startsWith('#ref-')) { e.preventDefault(); $('#materials').open = true; const r = $(h); if (r) { r.scrollIntoView({ behavior: sm(), block: 'center' }); r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); } }
+  else if (a.dataset.w) { e.preventDefault(); flashWeek(+a.dataset.w); }
+ });
+}
+}
+</script>
+</body>
+</html>
