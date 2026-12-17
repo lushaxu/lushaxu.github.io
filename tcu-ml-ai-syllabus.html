@@ -227,10 +227,11 @@ ol.refs li:target{background:var(--purple-light)}
   <table class="assess">
     <thead><tr><th>Component</th><th>Weight</th><th aria-hidden="true"></th><th>What it involves</th></tr></thead>
     <tbody>
-      <tr><td>Labs</td><td>20%</td><td><div class="bar"><i style="width:50%"></i></div></td><td>Weekly Python notebooks, started in class; each opens with a prediction you write before running the code; two lowest dropped</td></tr>
-      <tr><td>Problem sets</td><td>30%</td><td><div class="bar"><i style="width:75%"></i></div></td><td>Four sets, one of them a replication: your own answer first, then AI, then a one-page memo on what changed</td></tr>
-      <tr><td>Final project</td><td>40%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Three stages, below</td></tr>
-      <tr><td>Audit &amp; defense</td><td>10%</td><td><div class="bar"><i style="width:25%"></i></div></td><td>In the final-exam period: audit another team&rsquo;s model by hand, then defend your own in a ten-minute conversation; no AI</td></tr>
+      <tr><td>Labs</td><td>15%</td><td><div class="bar"><i style="width:60%"></i></div></td><td>Weekly Python notebooks, started in class; each opens with a prediction you write before running the code; two lowest dropped</td></tr>
+      <tr><td>Problem sets</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Four sets, one of them a replication: your own answer first, then AI, then a one-page memo on what changed</td></tr>
+      <tr><td>Midterm exam</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Week 8, in class, pen and paper, no AI; covers weeks 1&ndash;6</td></tr>
+      <tr><td>Final project</td><td>20%</td><td><div class="bar"><i style="width:80%"></i></div></td><td>Three stages, below</td></tr>
+      <tr><td>Final exam</td><td>25%</td><td><div class="bar"><i style="width:100%"></i></div></td><td>Finals week, cumulative, no AI; includes auditing a printed model</td></tr>
     </tbody>
   </table>
   </div>
@@ -242,14 +243,14 @@ ol.refs li:target{background:var(--purple-light)}
     <span class="arrow" aria-hidden="true">&#9654;</span>
     <div class="stage"><h3><span>2 &bull; Proposal</span><span>Week 9</span></h3><p>A full proposal settling the question, data and method.</p></div>
     <span class="arrow" aria-hidden="true">&#9654;</span>
-    <div class="stage"><h3><span>3 &bull; Final report</span><span>Finals</span></h3><p>A final report with code that reproduces every result.</p></div>
+    <div class="stage"><h3><span>3 &bull; Report and defense</span><span>Week 15</span></h3><p>A final report with code that reproduces every result, then a ten-minute defense in class.</p></div>
   </div>
 
   <h2>Policies</h2>
   <ul>
-    <li><b>AI use is allowed and disclosed.</b> Write your own answer first, then use AI if it helps, and explain what changed and what the AI got wrong. The prediction that opens each lab and the audit and defense are AI-free.</li>
+    <li><b>AI use is allowed and disclosed.</b> Write your own answer first, then use AI if it helps, and explain what changed and what the AI got wrong. The prediction that opens each lab, the midterm and the final exam are AI-free.</li>
     <li><b>Reproducible work.</b> Every notebook must run from top to bottom in a fresh session; I re-run a sample of submissions each week.</li>
-    <li><b>Two flex extensions.</b> Two 48-hour extensions for problem sets, no explanation needed. They do not apply to the final project or the audit.</li>
+    <li><b>Two flex extensions.</b> Two 48-hour extensions for problem sets, no explanation needed. They do not apply to the final project or the exams.</li>
     <li><b>Integrity and access.</b> TCU&rsquo;s academic conduct policies apply, and accommodations are arranged through Student Access and Accommodation.</li>
   </ul>
 
@@ -267,17 +268,17 @@ ol.refs li:target{background:var(--purple-light)}
       <tr class="part"><td colspan="4" style="background:var(--p2)">Part 2 &bull; Cause</td></tr>
       <tr><td>6</td><td>Prediction policy problems and causal questions</td><td><a class="r" href="#ref-klmo15">Kleinberg et al. (2015)</a>; <a class="r" href="#ref-athey19">Athey &amp; Imbens (2019)</a></td><td><b>Project idea</b>; meet with me</td></tr>
       <tr><td>7</td><td>Double/debiased machine learning</td><td><a class="r" href="#ref-dml18">Chernozhukov et al. (2018)</a>; <a class="r" href="#ref-cml24">CausalML book, DML chapters</a></td><td></td></tr>
-      <tr><td>8</td><td>Heterogeneous treatment effects</td><td><a class="r" href="#ref-wa18">Wager &amp; Athey (2018)</a>; <a class="r" href="#ref-atheyw19">Athey &amp; Wager (2019)</a></td><td></td></tr>
-      <tr><td>9</td><td>When predictions make decisions</td><td><a class="r" href="#ref-klm18">Kleinberg et al. (2018)</a>; <a class="r" href="#ref-obe19">Obermeyer et al. (2019)</a></td><td>Problem set 2; <b>Proposal</b></td></tr>
+      <tr><td>8</td><td>Heterogeneous treatment effects</td><td><a class="r" href="#ref-wa18">Wager &amp; Athey (2018)</a>; <a class="r" href="#ref-atheyw19">Athey &amp; Wager (2019)</a></td><td><b>Midterm exam</b>, in class</td></tr>
+      <tr><td>9</td><td>When predictions make decisions</td><td><a class="r" href="#ref-klm18">Kleinberg et al. (2018)</a>; <a class="r" href="#ref-obe19">Obermeyer et al. (2019)</a></td><td><b>Proposal</b></td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p3)">Part 3 &bull; Measure</td></tr>
-      <tr><td>10</td><td>Text as data <a href="#case-ai">See the case &rarr;</a></td><td><a class="r" href="#ref-gkt19">Gentzkow, Kelly &amp; Taddy (2019)</a>; <a class="r" href="#ref-lm11">Loughran &amp; McDonald (2011)</a>; <a class="r" href="#ref-bbd16">Baker, Bloom &amp; Davis (2016)</a>; <a class="r" href="#ref-hmp18">Hansen, McMahon &amp; Prat (2018)</a></td><td></td></tr>
+      <tr><td>10</td><td>Text as data <a href="#case-ai">See the case &rarr;</a></td><td><a class="r" href="#ref-gkt19">Gentzkow, Kelly &amp; Taddy (2019)</a>; <a class="r" href="#ref-lm11">Loughran &amp; McDonald (2011)</a>; <a class="r" href="#ref-bbd16">Baker, Bloom &amp; Davis (2016)</a>; <a class="r" href="#ref-hmp18">Hansen, McMahon &amp; Prat (2018)</a></td><td>Problem set 2</td></tr>
       <tr><td>11</td><td>Embeddings and transformers</td><td>Jurafsky &amp; Martin, transformers and LLMs; <a class="r" href="#ref-vas17">Vaswani et al. (2017)</a>; <a class="r" href="#ref-hwy23">Huang, Wang &amp; Yang (2023)</a></td><td></td></tr>
       <tr><td>12</td><td>Large language models as measurement instruments</td><td><a class="r" href="#ref-kor23">Korinek (2023)</a>; <a class="r" href="#ref-xu26">Xu (2026), job market paper</a>; <a class="r" href="#ref-gl23">Glasserman &amp; Lin (2023)</a></td><td>Problem set 3 (replication)</td></tr>
       <tr class="part"><td colspan="4" style="background:var(--p4)">Part 4 &bull; Real time</td></tr>
       <tr><td>13</td><td>Forecasting with many predictors</td><td><a class="r" href="#ref-sw02">Stock &amp; Watson (2002)</a>; <a class="r" href="#ref-mvvz21">Medeiros et al. (2021)</a>; <a class="r" href="#ref-gc22">Goulet Coulombe et al. (2022)</a></td><td></td></tr>
       <tr><td>14</td><td>Nowcasting in real time</td><td><a class="r" href="#ref-grs08">Giannone, Reichlin &amp; Small (2008)</a>; <a class="r" href="#ref-xu26">Xu (2026), job market paper</a></td><td></td></tr>
-      <tr><td>15</td><td>Deploying models responsibly</td><td><a class="r" href="#ref-mit19">Mitchell et al. (2019)</a>; <a class="r" href="#ref-kor23">Korinek (2023)</a></td><td>Problem set 4</td></tr>
-      <tr class="fin"><td>Finals</td><td>Model audit and defense</td><td></td><td><b>Final report</b></td></tr>
+      <tr><td>15</td><td>Deploying models responsibly</td><td><a class="r" href="#ref-mit19">Mitchell et al. (2019)</a>; <a class="r" href="#ref-kor23">Korinek (2023)</a></td><td>Problem set 4; <b>Final report</b> and defense</td></tr>
+      <tr class="fin"><td>Finals</td><td>Final exam (cumulative)</td><td></td><td></td></tr>
     </tbody>
   </table>
   </div>
