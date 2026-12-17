@@ -170,17 +170,16 @@ ul.ex span{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;line-
 ul.ex .gd{color:var(--p4)}ul.ex .bd{color:var(--acc)}
 @media(max-width:900px){.bench.ai{grid-template-columns:minmax(0,1fr)}}
 /* schedule */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
-.sched{border-top:2px solid var(--ink)}
-.wkr{display:grid;grid-template-columns:110px minmax(0,1.35fr) minmax(0,1.15fr) 150px;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
-.wkr .n{font:600 17px Fraunces,serif;display:flex;gap:8px;align-items:center}
-.wkr h3{font-size:19px;margin-bottom:6px}.wkr .q{color:var(--muted);font-style:italic;margin-bottom:6px}
-.wkr .rd{font-size:15px}.wkr .rd p{margin:0 0 6px}.wkr .due{font-size:15px}
-.wkr .due b{color:var(--acc);font-weight:600}
-.wkr.flash{animation:fl 1.6s ease-out}
-.wkr[hidden]{display:none}
+.sched{margin-top:8px}.sched td{font-size:15.5px}
+.sched tr:not(.pt) td:first-child{width:62px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sched td:nth-child(3){width:32%;font-size:15px}.sched td:nth-child(4){width:150px;font-size:15px}
+.sched tr.pt td{background:var(--c);color:light-dark(#fff,#120e17);font:600 12.5px "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:6px 10px;border:0}
+.sched tr.fin td{background:var(--panel)}
+.sched b{font-weight:600}
+.sched a.r{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}.sched a.r:hover{color:var(--p1);text-decoration-color:currentColor}
+.sched a.case{font-size:14px;font-weight:500;white-space:nowrap;margin-left:4px}
+.sched tr{scroll-margin-top:80px}.sched tr.flash td{animation:fl 1.6s ease-out}
 @keyframes fl{0%{background:color-mix(in srgb,var(--acc) 24%,transparent)}100%{background:transparent}}
-.dlink{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;margin-top:4px}
 /* assessment */
 .stack{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:18px 0 10px}
 .stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden}
@@ -214,15 +213,14 @@ details.more>summary::after{content:"+";font:400 28px/1 "IBM Plex Sans";color:va
 details.more>.body{padding:0 0 28px}
 ol.refs li.flash{animation:fl 1.6s ease-out}
 @media(max-width:900px){.part{grid-template-columns:minmax(0,1fr)}.desc,.bio,.final{grid-template-columns:minmax(0,1fr)}
- .bench,.bench.wide{grid-template-columns:minmax(0,1fr)}.texts{grid-template-columns:minmax(0,1fr)}
- .wkr{grid-template-columns:90px minmax(0,1fr)}.wkr .rd,.wkr .due{grid-column:2}}
+ .bench,.bench.wide{grid-template-columns:minmax(0,1fr)}.texts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){dl.info,ol.out,.alist,.pol{grid-template-columns:minmax(0,1fr)}ol.refs{columns:1}
  .path{grid-template-columns:minmax(0,1fr)}.path span{transform:rotate(90deg);justify-self:center}
  dl.info div{grid-template-columns:minmax(0,1fr);gap:2px}.scale{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){table{font-size:13.5px}.wkr{grid-template-columns:minmax(0,1fr)}.wkr .rd,.wkr .due{grid-column:auto}
+@media(max-width:600px){table{font-size:13.5px}
  .stack div span{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wkr.flash{animation:none}.filing mark{transition:none}}
-@media print{.maphint{display:none!important}nav.toc,.ctl,.filters,details.code,.btn,.tabs,.maphint{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sched tr.flash td{animation:none}.filing mark{transition:none}}
+@media print{.maphint{display:none!important}nav.toc,.ctl,details.code,.btn,.tabs,.maphint{display:none!important}
  body{background:#fff;color:#000}.band{break-inside:avoid-page}.hero,.final,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -248,9 +246,8 @@ ol.refs li.flash{animation:fl 1.6s ease-out}
  <h2>The semester</h2>
  <p class="lede">Fifteen weeks, four parts. A lecture and a Python lab every week.</p>
  <p class="small" style="margin-top:6px">Builds on ECON 40333 (prediction in R), adding causal inference, AI measurement and real-time forecasting in Python. No prior Python needed.</p>
- <details class="more" id="full-schedule"><summary>Full weekly schedule: readings, labs and due dates</summary><div class="body">
-  <div class="filters seg" id="filt" role="group" aria-label="Filter weeks by part"></div>
-  <div class="sched" id="sched"></div>
+ <details class="more" id="full-schedule"><summary>Weekly schedule</summary><div class="body">
+  <div class="scroll"><table class="sched"><thead><tr><th>Wk</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead><tbody id="sched"></tbody></table></div>
  </div></details>
 </div></section>
 
@@ -487,17 +484,17 @@ const W = [
  { n: 3, p: 1, s: 'Lasso', t: 'Many predictors, few observations', q: 'How do we predict well when predictors outnumber what the data can support?', x: 'Ridge, lasso and elastic net; choosing λ; why selected variables are not structural.', r: ['islp', 'bch14', 'mn16'], rn: 'ISLP ch. 6', l: 'Lasso and elastic net on FRED-MD, 120+ monthly macro series.' },
  { n: 4, p: 1, s: 'Trees', t: 'Trees, forests and boosting', q: 'When do nonlinear models beat regression, and at what cost to interpretation?', x: 'CART, bagging, random forests, gradient boosting, and the limits of variable importance.', r: ['islp', 'var14'], rn: 'ISLP ch. 8', l: 'Forests against boosting on loan-level credit data.' },
  { n: 5, p: 1, s: 'Neural nets', t: 'Neural networks and deep learning', q: 'What does a neural network add over a well-tuned forest on economic data?', x: 'From logistic regression to deep networks, backpropagation, regularization, and when deep learning does not help with tabular data.', r: ['islp', 'dell25', 'gkx20'], rn: 'ISLP ch. 10', l: 'Build a small network in PyTorch and compare it with boosting.', due: 'Problem set 1' },
- { n: 6, p: 2, s: 'Policy vs cause', t: 'Prediction policy problems and causal questions', q: 'When is a prediction the decision-relevant object, and when do we need a causal effect?', x: 'Why ML coefficients are not causal, confounding, and regularization bias.', r: ['klmo15', 'athey19'], l: 'Simulate the bias from lasso-selected controls.', due: 'Project idea, one page · meet with me to discuss it' },
+ { n: 6, p: 2, s: 'Policy vs cause', t: 'Prediction policy problems and causal questions', q: 'When is a prediction the decision-relevant object, and when do we need a causal effect?', x: 'Why ML coefficients are not causal, confounding, and regularization bias.', r: ['klmo15', 'athey19'], l: 'Simulate the bias from lasso-selected controls.', due: '<b>Project idea</b>; meet with me' },
  { n: 7, p: 2, s: 'DML', t: 'Double/debiased machine learning', q: 'How can flexible learners control for confounders without biasing the effect?', x: 'Neyman orthogonality, cross-fitting, the partially linear model, valid confidence intervals.', r: ['dml18', 'cml24'], l: 'Re-estimate the effect of 401(k) eligibility on savings with DoubleML.' },
  { n: 8, p: 2, s: 'Het. effects', t: 'Heterogeneous treatment effects', q: 'Who benefits most, and how should a policy be targeted?', x: 'Conditional average treatment effects, causal trees and forests, honest estimation, policy targeting.', r: ['wa18', 'atheyw19'], l: 'Causal forests with EconML.', due: 'Replication assigned' },
- { n: 9, p: 2, s: 'Fairness', t: 'When predictions make decisions', q: 'What can go wrong when an algorithm decides who gets credit, care or bail?', x: 'Selective labels, fairness definitions and their trade-offs, documenting models.', r: ['klm18', 'obe19'], l: 'Audit a prediction model for unequal error rates across groups.', due: 'Problem set 2 · Full project proposal' },
+ { n: 9, p: 2, s: 'Fairness', t: 'When predictions make decisions', q: 'What can go wrong when an algorithm decides who gets credit, care or bail?', x: 'Selective labels, fairness definitions and their trade-offs, documenting models.', r: ['klm18', 'obe19'], l: 'Audit a prediction model for unequal error rates across groups.', due: 'Problem set 2; <b>Proposal</b>' },
  { n: 10, p: 3, s: 'Text', t: 'Text as data', q: 'How do we turn words into numbers an economist can use?', x: 'Tokenization, document-term matrices, dictionaries, topic models, text-based indices.', r: ['gkt19', 'lm11', 'bbd16', 'hmp18'], l: 'Build an uncertainty index from FOMC statements.', demo: 'demo-ai' },
  { n: 11, p: 3, s: 'Transformers', t: 'Embeddings and transformers', q: 'What does a transformer understand about a sentence that word counts miss?', x: 'Word and sentence embeddings, attention, pretrained models, fine-tuning versus prompting.', r: ['jm', 'vas17', 'hwy23'], rn: 'Jurafsky & Martin, chapters on transformers and large language models', l: 'Classify sentences from 10-K filings with an open-weight model.', due: 'Replication and extension' },
  { n: 12, p: 3, s: 'LLMs', t: 'Large language models as measurement instruments', q: 'When can an LLM measure something we cannot observe directly, and how would we know?', x: 'Structured extraction and schemas, stated versus inferred content, validation against human labels, look-ahead bias, cost and reproducibility.', r: ['kor23', 'xu26', 'gl23'], l: 'Extract measures from EDGAR filings and validate them against a hand-labeled sample.', due: 'Problem set 3', demo: 'demo-ai' },
  { n: 13, p: 4, s: 'Forecasting', t: 'Forecasting with many predictors', q: 'Does machine learning beat simple benchmarks out of sample, and how would we test it?', x: 'Factor models, ML forecasts, pseudo out-of-sample evaluation, Diebold–Mariano tests.', r: ['sw02', 'mvvz21', 'gc22'], l: 'A forecasting horse race on FRED-MD.' },
  { n: 14, p: 4, s: 'Nowcasting', t: 'Nowcasting in real time', q: 'What do we know about this quarter before the official number is published?', x: 'Ragged edges, data vintages, mixed frequencies, bridge equations, text-based indicators.', r: ['grs08', 'xu26'], l: 'A real-time GDP nowcast using ALFRED vintages.' },
  { n: 15, p: 4, s: 'Deployment', t: 'Deploying models responsibly', q: 'What must a model come with before anyone should act on it?', x: 'Model cards, communicating uncertainty to decision makers, and what AI changes about economic work.', r: ['mit19', 'kor23'], l: 'Project workshop and practice audits of each other\'s models.', due: 'Problem set 4' },
- { n: 16, p: 0, s: 'Audit & defense', t: 'Final evaluative exercise: model audit and defense', q: 'Can you find the weak point in someone else\'s model and defend your own?', x: 'Held in the scheduled final-exam period.', r: [], l: '', due: 'Final project report and code' }
+ { n: 16, p: 0, s: 'Audit & defense', t: 'Final evaluative exercise: model audit and defense', q: 'Can you find the weak point in someone else\'s model and defend your own?', x: 'Held in the scheduled final-exam period.', r: [], l: '', due: '<b>Final report</b>' }
 ];
 const OUT = ['Choose and justify a machine-learning method for an economic question, distinguishing prediction, causal and measurement goals.', 'Implement models reproducibly in Python and evaluate them out of sample with appropriate validation.', 'Estimate causal and heterogeneous effects with machine-learning nuisance functions, and explain why orthogonalization and cross-fitting give valid inference.', 'Turn text into economic measures with embeddings and language models, and validate those measures while guarding against look-ahead bias.', 'Build real-time forecasts and nowcasts and compare them against transparent benchmarks.', 'Communicate results, uncertainty and limitations to economists and decision makers, and audit other people\'s models.'];
 const AS = [
@@ -518,13 +515,10 @@ $('#scale').innerHTML = SCALE.map(s => `<div><b>${s[0]}</b>${s[1]}</div>`).join(
 const refKeys = Object.keys(R).sort((a, b) => R[a][0].localeCompare(R[b][0]));
 $('#refs').innerHTML = refKeys.map(k => `<li id="ref-${k}">${esc(R[k][0])}. ${k === 'islp' || k === 'jm' || k === 'cml24' ? '<i>' + esc(R[k][1]) + '</i>' : esc(R[k][1])} ${esc(R[k][2])}</li>`).join('');
 const partName = p => p ? PARTS[p - 1].nm : 'Finals';
-$('#sched').innerHTML = W.map(w => `<div class="wkr" id="week-${w.n}" data-p="${w.p}"><div class="n"><span class="dot c${w.p || 1}" style="${w.p ? '' : 'background:var(--acc)'}"></span>${w.n < 16 ? 'Week ' + w.n : 'Finals'}</div>
- <div><h3>${w.t}</h3><p class="q">${w.q}</p><p style="margin:0">${w.x}</p>${w.demo ? `<a class="dlink" href="#${w.demo}"><span class="dot c${w.p}"></span>See the case</a>` : ''}</div>
- <div class="rd">${w.r.length ? `<p><b>Read</b> ${[w.rn, ...w.r.filter(k => !(w.rn && (k === 'islp' || k === 'jm'))).map(k => `<a href="#ref-${k}">${esc(short(k))}</a>`)].filter(Boolean).join('; ')}</p>` : ''}${w.l ? `<p><b>Lab</b> ${w.l}</p>` : ''}</div>
- <div class="due">${w.due ? `<b>Due</b> ${w.due}` : ''}</div></div>`).join('');
-$('#filt').innerHTML = `<button data-v="0" aria-pressed="true">All weeks</button>` + PARTS.map(p => `<button data-v="${p.n}">${p.nm}</button>`).join('');
-segInit('#filt', v => $$('.wkr').forEach(r => { r.hidden = v !== '0' && r.dataset.p !== v && r.dataset.p !== '0'; }));
-const flashWeek = n => { const fs = $('#full-schedule'); if (fs) fs.open = true; const el = $('#week-' + n); if (!el) return; $$('.wkr').forEach(r => r.hidden = false); $$('#filt button').forEach((b, i) => b.setAttribute('aria-pressed', i === 0)); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+const rd = w => [w.rn && esc(w.rn.replace('Jurafsky & Martin, chapters on transformers and large language models', 'Jurafsky & Martin, transformers and LLMs')), ...w.r.filter(k => !(w.rn && (k === 'islp' || k === 'jm'))).map(k => `<a class="r" href="#ref-${k}">${esc(short(k))}</a>`)].filter(Boolean).join('; ');
+$('#sched').innerHTML = W.map(w => (w.p && W.find(x => x.p === w.p) === w ? `<tr class="pt"><td colspan="4" style="--c:var(--p${w.p})">Part ${w.p} · ${PARTS[w.p - 1].nm}</td></tr>` : '') +
+ `<tr id="week-${w.n}"${w.p ? '' : ' class="fin"'}><td>${w.p ? w.n : 'Finals'}</td><td>${w.p ? esc(w.t) : 'Model audit and defense'}${w.demo ? `<a class="case" href="#${w.demo}">See the case →</a>` : ''}</td><td>${rd(w)}</td><td>${w.due || ''}</td></tr>`).join('');
+const flashWeek = n => { const fs = $('#full-schedule'); if (fs) fs.open = true; const el = $('#week-' + n); if (!el) return; el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
 
 // ---------- section link highlight ----------
 {
