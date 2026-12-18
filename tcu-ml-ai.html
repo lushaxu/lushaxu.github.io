@@ -246,7 +246,7 @@ ol.refs li.flash{animation:fl 1.6s ease-out}
  <h2>The semester</h2>
  <p class="lede">Fifteen weeks, four parts. A lecture and a Python lab every week.</p>
  <p class="small" style="margin-top:6px">Builds on ECON 40333 (prediction in R), adding causal inference, AI measurement and real-time forecasting in Python. No prior Python needed.</p>
- <details class="more" id="full-schedule"><summary>Weekly schedule</summary><div class="body">
+ <details class="more" id="full-schedule" open><summary>Weekly schedule</summary><div class="body">
   <div class="scroll"><table class="sched"><thead><tr><th>Wk</th><th>Topic</th><th>Reading</th><th>Due</th></tr></thead><tbody id="sched"></tbody></table></div>
  </div></details>
 </div></section>
@@ -259,7 +259,7 @@ ol.refs li.flash{animation:fl 1.6s ease-out}
   <div class="tag"><span class="dot c1"></span>Predict</div>
   <h3>Watch a computer learn who repays a loan</h3>
   <p class="try">A decision tree learns yes-or-no questions from past borrowers, one at a time, to sort them into approve and decline.</p>
-  <div class="ctl"><label for="gbk" class="big">Rules learned <input type="range" id="gbk" min="0" max="39" value="0"> <b id="gbkv" class="mono">0</b></label></div>
+  <div class="ctl"><label for="gbk" class="big">Rules learned <input type="range" id="gbk" min="0" max="39" value="2"> <b id="gbkv" class="mono">2</b></label></div>
   <div class="bench wide">
    <div class="panel"><div class="legend"><span><i class="sw" style="--c:var(--acc);opacity:1"></i>decline</span><span><i class="sw" style="--c:var(--p1);opacity:.5"></i>approve</span><span><i style="--c:var(--ink)"></i>newest question</span></div><div class="fig" style="min-height:380px"><svg id="gbtree" role="img" aria-label="The rules learned so far, drawn as a decision tree"></svg></div></div>
    <div class="panel side">
@@ -599,7 +599,7 @@ const flashWeek = n => { const fs = $('#full-schedule'); if (fs) fs.open = true;
  };
  // One demo per candidate: px is its id prefix; parts says which pictures it has.
  const demo = (px, parts) => {
-  let k = 0;
+  let k = 2;
   const sl = $(`#${px}k`), get = id => document.getElementById(px + id);
   sl.max = N;
   const draw = () => {

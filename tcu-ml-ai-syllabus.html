@@ -174,7 +174,7 @@ ol.refs li:target{background:var(--purple-light)}
     <div class="tag"><span class="dot" style="background:var(--p1)"></span>Week 2 &middot; Model accuracy and resampling methods</div>
     <h3>Watch a computer learn who repays a loan</h3>
     <p class="try">A decision tree learns yes-or-no questions from past borrowers, one at a time, to sort them into approve and decline.</p>
-    <div class="ctl"><label for="gbk">Rules learned <input type="range" id="gbk" min="0" max="39" value="0"> <b id="gbkv">0</b></label></div>
+    <div class="ctl"><label for="gbk">Rules learned <input type="range" id="gbk" min="0" max="39" value="2"> <b id="gbkv">2</b></label></div>
     <div class="bench">
       <div class="panel"><div class="legend"><span><i class="sw" style="--c:var(--p3)"></i>decline</span><span><i class="sw" style="--c:var(--p1);opacity:.35"></i>approve</span><span><i style="--c:var(--ink)"></i>newest question</span></div><div class="fig" style="height:360px"><svg id="gbtree" role="img" aria-label="The rules learned so far, drawn as a decision tree"></svg></div></div>
       <div class="panel">
@@ -381,7 +381,7 @@ const GROW = (() => {
 {
   const H = GROW(20, 140, 4000, 40), N = H.length - 1;
   const best = H.reduce((a, h, i) => h.fresh > H[a].fresh ? i : a, 0);
-  let k = 0;
+  let k = 2;
   const S = $('#gbtree'), C = $('#gbcurve'), sl = $('#gbk'); sl.max = N;
   const tree = () => {
     const c = pal(), Wd = S.clientWidth, Hh = S.clientHeight; if (!Wd) return;
