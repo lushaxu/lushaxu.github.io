@@ -209,7 +209,7 @@ footer b{color:#fff;font-weight:500}
 details.more{border-top:1px solid var(--line)}details.more:last-of-type{border-bottom:1px solid var(--line)}
 details.more>summary{cursor:pointer;list-style:none;padding:18px 0;font:600 clamp(19px,2vw,22px)/1.25 Fraunces,serif;display:flex;justify-content:space-between;align-items:center;gap:16px}
 details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::after{content:"+";font:400 28px/1 "IBM Plex Sans";color:var(--p1)}details.more[open]>summary::after{content:"\2212"}
+details.more>summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btnink);font:500 26px/1 "IBM Plex Sans",sans-serif;transition:transform .15s}details.more>summary:hover::after{transform:scale(1.1)}details.more>summary:hover{color:var(--p1)}details.more[open]>summary::after{content:"\2212"}
 details.more>.body{padding:0 0 28px}
 ol.refs li.flash{animation:fl 1.6s ease-out}
 @media(max-width:900px){.part{grid-template-columns:minmax(0,1fr)}.desc,.bio,.final{grid-template-columns:minmax(0,1fr)}
@@ -259,7 +259,7 @@ ol.refs li.flash{animation:fl 1.6s ease-out}
   <div class="tag"><span class="dot c1"></span>Predict</div>
   <h3>Watch a computer learn who repays a loan</h3>
   <p class="try">A decision tree learns yes-or-no questions from past borrowers, one at a time, to sort them into approve and decline.</p>
-  <div class="ctl"><label for="gbk" class="big">Rules learned <input type="range" id="gbk" min="0" max="39" value="2"> <b id="gbkv" class="mono">2</b></label></div>
+  <div class="ctl"><label for="gbk" class="big">Rules learned <input type="range" id="gbk" min="0" max="39" value="3"> <b id="gbkv" class="mono">3</b></label></div>
   <div class="bench wide">
    <div class="panel"><div class="legend"><span><i class="sw" style="--c:var(--acc);opacity:1"></i>decline</span><span><i class="sw" style="--c:var(--p1);opacity:.5"></i>approve</span><span><i style="--c:var(--ink)"></i>newest question</span></div><div class="fig" style="min-height:380px"><svg id="gbtree" role="img" aria-label="The rules learned so far, drawn as a decision tree"></svg></div></div>
    <div class="panel side">
@@ -599,7 +599,7 @@ const flashWeek = n => { const fs = $('#full-schedule'); if (fs) fs.open = true;
  };
  // One demo per candidate: px is its id prefix; parts says which pictures it has.
  const demo = (px, parts) => {
-  let k = 2;
+  let k = 3;
   const sl = $(`#${px}k`), get = id => document.getElementById(px + id);
   sl.max = N;
   const draw = () => {
